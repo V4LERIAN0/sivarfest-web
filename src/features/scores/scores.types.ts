@@ -47,6 +47,7 @@ export interface ScoreActionRequest {
 }
 
 export interface ScoreResponse {
+  revision: number;
   id: number;
   competitionId: number;
   eventId: number;

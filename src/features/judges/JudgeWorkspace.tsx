@@ -1,4 +1,5 @@
 "use client";
+import { competitionDateTime, competitionTimeZone } from "@/lib/competition-time";
 import { useEffect, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -66,7 +67,7 @@ export function JudgeWorkspace({
         .includes(query.toLocaleLowerCase(locale)),
   );
   const field =
-    "mt-2 min-h-12 w-full border border-white/20 bg-[#101010] px-3 py-3 text-base text-white focus:outline-2 focus:outline-[#ffd400]";
+    "mt-2 min-h-12 w-full border border-white/20 bg-[#101010] px-3 py-3 text-base text-white focus:outline-2 focus:outline-[#29d9ff]";
   return (
     <div>
       <header className="flex flex-wrap items-end justify-between gap-6">
@@ -93,7 +94,7 @@ export function JudgeWorkspace({
       {notice && (
         <p
           role="status"
-          className="mt-5 border border-[#ffd400]/30 bg-[#ffd400]/5 p-4 text-sm font-bold text-[#ffd400]"
+          className="mt-5 border border-[#29d9ff]/30 bg-[#29d9ff]/5 p-4 text-sm font-bold text-[#29d9ff]"
         >
           {notice}
         </p>
@@ -101,7 +102,7 @@ export function JudgeWorkspace({
       {offline && (
         <p
           role="alert"
-          className="mt-6 border border-orange-400/40 bg-orange-400/10 p-4 text-sm text-orange-200"
+          className="mt-6 border border-cyan-400/40 bg-cyan-400/10 p-4 text-sm text-cyan-200"
         >
           {t("offline")}
         </p>
@@ -175,7 +176,7 @@ export function JudgeWorkspace({
           >
             <header className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-black uppercase tracking-wider text-[#ffd400]">
+                <p className="text-xs font-black uppercase tracking-wider text-[#29d9ff]">
                   {a.eventName}
                 </p>
                 <h2 className="sivar-display mt-2 text-3xl">{a.heatName}</h2>
@@ -184,12 +185,12 @@ export function JudgeWorkspace({
                     ? new Intl.DateTimeFormat(locale, {
                         dateStyle: "short",
                         timeStyle: "short",
-                        timeZone: "UTC",
-                      }).format(new Date(`${a.scheduledTime}Z`))
+                        timeZone: competitionTimeZone,
+                      }).format(competitionDateTime(a.scheduledTime))
                     : athlete("notScheduled")}
                 </p>
               </div>
-              <div className="flex shrink-0 items-center gap-2 border border-[#ffd400]/30 bg-[#ffd400]/10 px-3 py-2 font-black text-[#ffd400]">
+              <div className="flex shrink-0 items-center gap-2 border border-[#29d9ff]/30 bg-[#29d9ff]/10 px-3 py-2 font-black text-[#29d9ff]">
                 <MapPin className="h-4 w-4" />
                 {athlete("lane", { lane: a.positionNumber })}
               </div>
@@ -216,7 +217,7 @@ export function JudgeWorkspace({
                 {["CHECKED_IN", "MANUAL_CHECKED_IN"].includes(
                   a.checkInStatus,
                 ) ? (
-                  <p className="flex items-center gap-2 text-sm font-bold text-[#ffd400]">
+                  <p className="flex items-center gap-2 text-sm font-bold text-[#29d9ff]">
                     <ClipboardCheck className="h-4 w-4" />
                     {t("confirmed")}
                   </p>
@@ -236,7 +237,7 @@ export function JudgeWorkspace({
               score={score}
             />
             <Link
-              className="mt-5 inline-block py-2 text-xs font-black text-[#ffd400]"
+              className="mt-5 inline-block py-2 text-xs font-black text-[#29d9ff]"
               href={`/events?category=${a.categoryId}#event-${a.eventId}`}
             >
               {t("workout")} →

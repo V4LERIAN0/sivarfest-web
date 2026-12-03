@@ -1,3 +1,4 @@
+import { competitionSlug } from "@/lib/liftmas";
 import { apiClient } from "@/lib/api-client";
 import {
   serverApiDelete,
@@ -14,7 +15,7 @@ import {
 } from "./heats.types";
 
 const COMPETITION_SLUG =
-  process.env.NEXT_PUBLIC_COMPETITION_SLUG ?? "sivarfest-2026";
+  competitionSlug;
 
 export function getAdminHeats(eventId: number) {
   return serverApiGet<HeatResponse[]>(`/admin/events/${eventId}/heats`);

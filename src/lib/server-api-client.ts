@@ -1,3 +1,4 @@
+import { competitionCookie } from "@/lib/competition-cookie";
 import { headers } from "next/headers";
 import { getServerApiUrl } from "./api-url";
 
@@ -5,7 +6,7 @@ const API_URL = getServerApiUrl();
 
 async function getCookieHeader() {
   // Preserve duplicate-cookie order so SSR and direct API calls see the same tokens.
-  return (await headers()).get("cookie") ?? "";
+  return competitionCookie((await headers()).get("cookie"));
 }
 
 async function handleResponse<T>(response: Response, path: string): Promise<T> {

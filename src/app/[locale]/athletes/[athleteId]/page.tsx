@@ -1,3 +1,4 @@
+import { competitionSlug } from "@/lib/liftmas";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { serverApiGetOrNull } from "@/lib/server-api-client";
@@ -15,7 +16,7 @@ export default async function AthleteProfilePage({
 }) {
   const { athleteId } = await params;
   if (!/^\d+$/.test(athleteId)) notFound();
-  const slug = process.env.NEXT_PUBLIC_COMPETITION_SLUG ?? "sivarfest-2026";
+  const slug = competitionSlug;
   const [data, t] = await Promise.all([
     serverApiGetOrNull<AthletePublicProfile>(
       `/public/competitions/${slug}/athletes/${athleteId}`,
@@ -31,7 +32,7 @@ export default async function AthleteProfilePage({
         <div className="sivar-grid pointer-events-none absolute inset-0 opacity-20" />
         <div className="relative mx-auto max-w-7xl">
           <Link
-            className="text-xs font-black uppercase tracking-wider text-[#ffd400]"
+            className="text-xs font-black uppercase tracking-wider text-[#29d9ff]"
             href="/athletes"
           >
             ← {t("back")}

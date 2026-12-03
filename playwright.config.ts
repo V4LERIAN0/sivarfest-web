@@ -22,7 +22,7 @@ export default defineConfig({
     { command: "node tests/auth/mock-api.mjs", url: "http://127.0.0.1:3198/health", reuseExistingServer: false },
     {
       command: "npm run build && npm run start -- --hostname 0.0.0.0 --port 3199",
-      url: "http://127.0.0.1:3199/es/login",
+      url: "http://127.0.0.1:3199/liftmas/es/login",
       timeout: 180_000,
       reuseExistingServer: false,
       env: {

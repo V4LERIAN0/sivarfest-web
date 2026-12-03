@@ -23,12 +23,12 @@ export default async function AdminCategoriesPage({
         href="/admin/competitions"
         className="text-sm font-bold text-slate-400 hover:text-white"
       >
-        ← Back to competitions
+        ← Volver al panel
       </Link>
 
       <div className="mt-8 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.3em] text-orange-400">
+          <p className="text-sm font-bold uppercase tracking-[0.3em] text-cyan-400">
             {competition.name}
           </p>
           <h1 className="mt-3 text-4xl font-black">Categories</h1>
@@ -39,7 +39,7 @@ export default async function AdminCategoriesPage({
 
         <Link
           href={`/admin/competitions/${numericCompetitionId}/categories/new`}
-          className="rounded-xl bg-orange-500 px-5 py-3 text-sm font-black text-black hover:bg-orange-400"
+          className="rounded-xl bg-cyan-500 px-5 py-3 text-sm font-black text-black hover:bg-cyan-400"
         >
           New Category
         </Link>
@@ -50,11 +50,11 @@ export default async function AdminCategoriesPage({
           <thead className="bg-slate-900 text-slate-400">
             <tr>
               <th className="px-4 py-3">Order</th>
-              <th className="px-4 py-3">Name</th>
+              <th className="px-4 py-3">Nombre</th>
               <th className="px-4 py-3">Classification</th>
               <th className="px-4 py-3">Division</th>
-              <th className="px-4 py-3">Status</th>
-              <th className="px-4 py-3 text-right">Actions</th>
+              <th className="px-4 py-3">Estado</th>
+              <th className="px-4 py-3 text-right">Acciones</th>
             </tr>
           </thead>
 
@@ -88,7 +88,7 @@ export default async function AdminCategoriesPage({
                       href={`/admin/competitions/${numericCompetitionId}/categories/${category.id}/edit`}
                       className="rounded-lg border border-slate-700 px-3 py-2 text-xs font-bold text-slate-200 hover:bg-slate-900"
                     >
-                      Edit
+                      Editar
                     </Link>
 
                     {category.active && (

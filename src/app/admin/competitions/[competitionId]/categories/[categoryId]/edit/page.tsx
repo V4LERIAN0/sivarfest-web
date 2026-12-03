@@ -38,7 +38,7 @@ export default async function EditCategoryPage({
         ← Back to categories
       </Link>
 
-      <p className="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-orange-400">
+      <p className="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-cyan-400">
         {category.competitionName}
       </p>
       <h1 className="mt-3 text-4xl font-black">Edit Category</h1>
@@ -47,7 +47,7 @@ export default async function EditCategoryPage({
         <CategoryForm
           category={category}
           action={updateAction}
-          submitLabel="Save Changes"
+          submitLabel="Guardar cambios"
         />
       </div>
     </div>

@@ -25,7 +25,7 @@ export async function LoginPageContent({
 
       <section className="relative isolate overflow-hidden px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
         <Image
-          src="/brand/sivarfest-floor-render.jpg"
+          src="/liftmas/liftmas/floor.webp"
           alt=""
           fill
           priority
@@ -48,11 +48,11 @@ export async function LoginPageContent({
 
           <div className="border border-white/15 bg-black/80 p-6 shadow-2xl backdrop-blur sm:p-8">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center border border-[#ffd400]/40 bg-[#ffd400]/10 text-[#ffd400]">
+              <span className="flex h-11 w-11 items-center justify-center border border-[#29d9ff]/40 bg-[#29d9ff]/10 text-[#29d9ff]">
                 <LockKeyhole className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.14em] text-[#ffd400]">
+                <p className="text-xs font-black uppercase tracking-[0.14em] text-[#29d9ff]">
                   {t("portalAccess")}
                 </p>
                 <h2 className="sivar-display mt-1 text-3xl text-white">

@@ -1,3 +1,4 @@
+import { getPublicCompetition } from "@/features/competitions/competitions.api";
 import { AnnouncementList } from "@/features/announcements/AnnouncementList";
 import { requireJudgeServer } from "@/features/auth/auth.server";
 import { getMyJudgeAssignments } from "@/features/judges/judges.api";
@@ -11,14 +12,15 @@ export default async function JudgePage({
 }) {
   const { locale } = await params;
   const user = await requireJudgeServer(`/${locale}/login`);
-  const assignments = await getMyJudgeAssignments();
+  const [all, competition] = await Promise.all([getMyJudgeAssignments(), getPublicCompetition()]);
+  const assignments = all.filter(a=>a.competitionId === competition.id);
   const scores = await Promise.all(
     assignments.map((a) => getJudgeAssignmentScore(a.id)),
   );
   return (
     <>
       <div className="mb-6">
-        <AnnouncementList path="/judge/announcements" />
+        <AnnouncementList path={`/judge/announcements?competitionId=${competition.id}`} />
       </div>
       <JudgeWorkspace
         assignments={assignments}

@@ -13,11 +13,11 @@ export async function AnnouncementList({ path }: { path: string }) {
       {notices.map((n) => (
         <article
           key={n.id}
-          className="border-l-2 border-[#ffd400] bg-[#ffd400]/[0.055] p-4 sm:p-5"
+          className="border-l-2 border-[#29d9ff] bg-[#29d9ff]/[0.055] p-4 sm:p-5"
         >
           <div className="flex items-start gap-3">
             <Megaphone
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#ffd400]"
+              className="mt-0.5 h-5 w-5 shrink-0 text-[#29d9ff]"
               aria-hidden="true"
             />
             <div className="min-w-0">

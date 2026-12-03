@@ -1,3 +1,4 @@
+import { competitionSlug } from "@/lib/liftmas";
 import { apiClient } from "@/lib/api-client";
 import { serverApiGet } from "@/lib/server-api-client";
 import type {
@@ -7,7 +8,7 @@ import type {
 import axios from "axios";
 
 const COMPETITION_SLUG =
-  process.env.NEXT_PUBLIC_COMPETITION_SLUG ?? "sivarfest-2026";
+  competitionSlug;
 
 export function getAdminOverallLeaderboardPreview(
   competitionId: number

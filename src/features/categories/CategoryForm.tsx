@@ -26,13 +26,13 @@ export function CategoryForm({
     <form action={action} className="space-y-6">
       <div className="grid gap-5 md:grid-cols-2">
         <div>
-          <label className="text-sm font-bold text-slate-200">Name</label>
+          <label className="text-sm font-bold text-slate-200">Nombre</label>
           <input
             name="name"
             defaultValue={category?.name ?? ""}
             maxLength={120}
             required
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
             placeholder="RX"
           />
         </div>
@@ -44,7 +44,7 @@ export function CategoryForm({
           <select
             name="genderClassification"
             defaultValue={category?.genderClassification ?? "OPEN"}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
           >
             {genderClassifications.map((classification) => (
               <option key={classification} value={classification}>
@@ -64,7 +64,7 @@ export function CategoryForm({
             name="divisionLabel"
             defaultValue={category?.divisionLabel ?? ""}
             maxLength={80}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
             placeholder="Individual RX"
           />
         </div>
@@ -77,19 +77,19 @@ export function CategoryForm({
             name="displayOrder"
             type="number"
             defaultValue={category?.displayOrder ?? 0}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
           />
         </div>
       </div>
 
       <div>
-        <label className="text-sm font-bold text-slate-200">Description</label>
+        <label className="text-sm font-bold text-slate-200">Descripción</label>
         <textarea
           name="description"
           defaultValue={category?.description ?? ""}
           rows={4}
-          className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
-          placeholder="Describe who should compete in this category."
+          className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
+          placeholder="Describe quién participa en esta división."
         />
       </div>
 
@@ -98,14 +98,14 @@ export function CategoryForm({
           name="active"
           type="checkbox"
           defaultChecked={category?.active ?? true}
-          className="h-4 w-4 accent-orange-500"
+          className="h-4 w-4 accent-cyan-500"
         />
         Active and visible on the public competition page
       </label>
 
       <button
         type="submit"
-        className="rounded-xl bg-orange-500 px-5 py-3 text-sm font-black text-black hover:bg-orange-400"
+        className="rounded-xl bg-cyan-500 px-5 py-3 text-sm font-black text-black hover:bg-cyan-400"
       >
         {submitLabel}
       </button>

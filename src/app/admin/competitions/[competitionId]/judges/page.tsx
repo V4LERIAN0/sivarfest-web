@@ -15,8 +15,8 @@ export default async function AdminJudgesPage({
   ]);
   return (
     <div>
-      <p className="text-sm font-bold uppercase tracking-[0.3em] text-orange-400">{competition.name}</p>
-      <h1 className="mt-3 text-4xl font-black">Judges</h1>
+      <p className="text-sm font-bold uppercase tracking-[0.3em] text-cyan-400">{competition.name}</p>
+      <h1 className="mt-3 text-4xl font-black">Jueces</h1>
       <p className="mt-2 text-slate-400">Create judge logins and control who can receive heat positions.</p>
       <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
         <h2 className="mb-5 text-xl font-black">Add judge</h2>

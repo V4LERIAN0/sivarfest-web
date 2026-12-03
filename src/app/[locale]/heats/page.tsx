@@ -1,3 +1,6 @@
+import { competitionDateTime, competitionTimeZone } from "@/lib/competition-time";
+import { referenceSchedule } from "@/content/heat-schedule";
+import { competitionSlug } from "@/lib/liftmas";
 import { AnnouncementList } from "@/features/announcements/AnnouncementList";
 import { CalendarClock, Clock3, Dumbbell, Trophy, Users } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
@@ -23,18 +26,13 @@ const statusMessageKeys = {
   CANCELLED: "status.CANCELLED",
 } as const satisfies Record<HeatStatus, string>;
 
-function competitionDateTime(value: string) {
-  const includesTimeZone = /(?:Z|[+-]\d{2}:\d{2})$/i.test(value);
-  return new Date(includesTimeZone ? value : `${value}-06:00`);
-}
-
 function statusClassName(status: HeatStatus) {
   if (status === "COMPLETED") {
     return "border-emerald-400/35 bg-emerald-400/10 text-emerald-200";
   }
 
   if (status === "IN_PROGRESS" || status === "ON_FLOOR") {
-    return "border-[#ffd400]/50 bg-[#ffd400]/12 text-[#ffe45c]";
+    return "border-[#29d9ff]/50 bg-[#29d9ff]/12 text-[#9ceeff]";
   }
 
   if (status === "DELAYED" || status === "CANCELLED") {
@@ -75,7 +73,7 @@ export default async function PublicHeatsPage() {
       <PublicNavbar />
       <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
         <AnnouncementList
-          path={`/public/competitions/${process.env.NEXT_PUBLIC_COMPETITION_SLUG ?? "sivarfest-2026"}/announcements`}
+          path={`/public/competitions/${competitionSlug}/announcements`}
         />
       </div>
 
@@ -87,7 +85,7 @@ export default async function PublicHeatsPage() {
           <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
             <Link
               href="/events"
-              className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/18 bg-white/[0.035] px-5 py-3 text-sm font-black uppercase tracking-[0.08em] text-white/75 transition hover:border-[#ffd400]/55 hover:text-[#ffe45c]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/18 bg-white/[0.035] px-5 py-3 text-sm font-black uppercase tracking-[0.08em] text-white/75 transition hover:border-[#29d9ff]/55 hover:text-[#9ceeff]"
             >
               <Dumbbell className="h-4 w-4" aria-hidden="true" />
               {t("publicSchedule.viewEvents")}
@@ -108,7 +106,7 @@ export default async function PublicHeatsPage() {
           {heats.length === 0 ? (
             <div className="border border-dashed border-white/20 bg-white/[0.025] p-10 text-center sm:p-14">
               <CalendarClock
-                className="mx-auto h-8 w-8 text-[#ffd400]"
+                className="mx-auto h-8 w-8 text-[#29d9ff]"
                 aria-hidden="true"
               />
               <h2 className="sivar-display mt-5 text-3xl">
@@ -117,6 +115,17 @@ export default async function PublicHeatsPage() {
               <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-white/50">
                 {t("publicSchedule.emptyDescription")}
               </p>
+              <div className="mx-auto mt-8 max-w-3xl text-left">
+                <h3 className="font-bold text-cyan-200">{t("publicSchedule.reference")}</h3>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {categories.map(category => <article key={category.id} className="rounded border border-slate-700 p-3">
+                    <h4 className="font-bold">{category.name}</h4>
+                    <p className="mt-1 text-sm">WOD 1 · {referenceSchedule(category,"1").times.join(" · ")}</p>
+                    <p className="text-sm">WOD 2 · {referenceSchedule(category,"2").times.join(" · ")}</p>
+                  </article>)}
+                </div>
+                <p className="mt-4 text-sm text-slate-300">{t("publicSchedule.lunch")}</p>
+              </div>
             </div>
           ) : (
             <div className="space-y-14">
@@ -171,7 +180,7 @@ export default async function PublicHeatsPage() {
 
                       <p className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.1em] text-white/45">
                         <CalendarClock
-                          className="h-4 w-4 text-[#ffd400]"
+                          className="h-4 w-4 text-[#29d9ff]"
                           aria-hidden="true"
                         />
                         {t("publicSchedule.heatCount", {
@@ -210,7 +219,7 @@ export default async function PublicHeatsPage() {
                                         dateStyle: "medium",
                                         timeStyle: "short",
                                         hour12: true,
-                                        timeZone: "America/El_Salvador",
+                                        timeZone: competitionTimeZone,
                                       },
                                     )
                                   : t("publicSchedule.timeTba");
@@ -227,7 +236,7 @@ export default async function PublicHeatsPage() {
                                         </h3>
                                         <p className="mt-2 flex items-center gap-2 text-sm font-bold text-white/60">
                                           <Clock3
-                                            className="h-4 w-4 text-[#ffd400]"
+                                            className="h-4 w-4 text-[#29d9ff]"
                                             aria-hidden="true"
                                           />
                                           {scheduledTime}
@@ -256,7 +265,7 @@ export default async function PublicHeatsPage() {
                                                 key={assignment.id}
                                                 className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3 px-3 py-3 sm:grid-cols-[7rem_minmax(0,1fr)] sm:px-4"
                                               >
-                                                <p className="text-xs font-black uppercase tracking-[0.06em] text-[#ffd400] sm:text-sm">
+                                                <p className="text-xs font-black uppercase tracking-[0.06em] text-[#29d9ff] sm:text-sm">
                                                   {t(
                                                     "publicSchedule.laneStation",
                                                     {

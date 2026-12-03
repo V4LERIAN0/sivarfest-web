@@ -1,3 +1,4 @@
+import { LiveStandings } from "@/features/leaderboards/LiveStandings";
 import { CollapsibleSection } from "@/components/public/CollapsibleSection";
 import { Activity, ArrowRight, Trophy, Users } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
@@ -35,11 +36,11 @@ function statusClassName(status: LeaderboardStatus) {
   }
 
   if (status === "PUBLISHED") {
-    return "border-[#ffd400]/45 bg-[#ffd400]/10 text-[#ffe45c]";
+    return "border-[#29d9ff]/45 bg-[#29d9ff]/10 text-[#9ceeff]";
   }
 
   if (status === "UNDER_REVIEW") {
-    return "border-[#ff7a2f]/45 bg-[#ff5a00]/10 text-[#ff9a5f]";
+    return "border-[#56a7fd]/45 bg-[#166cea]/10 text-[#a4cbff]";
   }
 
   return "border-white/15 bg-white/[0.04] text-white/55";
@@ -47,7 +48,7 @@ function statusClassName(status: LeaderboardStatus) {
 
 function rankClassName(rank: number | null) {
   if (rank === 1) {
-    return "border-[#ffd400] bg-[#ffd400] text-black";
+    return "border-[#29d9ff] bg-[#29d9ff] text-black";
   }
 
   if (rank === 2) {
@@ -55,7 +56,7 @@ function rankClassName(rank: number | null) {
   }
 
   if (rank === 3) {
-    return "border-[#ff7a2f]/70 bg-[#ff5a00]/12 text-[#ff9a5f]";
+    return "border-[#56a7fd]/70 bg-[#166cea]/12 text-[#a4cbff]";
   }
 
   return "border-white/12 bg-black/30 text-white/55";
@@ -94,6 +95,11 @@ export default async function OverallLeaderboardPage() {
   return (
     <main className="sivar-public min-h-screen bg-[#050505] text-white">
       <PublicNavbar />
+      <LiveStandings />
+      {rankedAthletes > 0 && leaderboard.categories.some(c=>c.rows.some(r=>r.scoredEvents < r.totalEvents)) &&
+        <p className="bg-sky-950 px-5 py-3 text-center text-sm text-cyan-100">{t("partial")}</p>}
+      {leaderboard.categories.some(c=>c.rows.some(r=>r.tied && r.scoredEvents===r.totalEvents && r.scoredEvents>0)) &&
+        <p className="bg-slate-800 px-5 py-2 text-center text-sm">{t("shared")}</p>}
 
       <header className="relative overflow-hidden border-b border-white/10 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div
@@ -101,7 +107,7 @@ export default async function OverallLeaderboardPage() {
           aria-hidden="true"
         />
         <div
-          className="absolute -right-20 -top-32 h-80 w-80 bg-[#ff5a00]/12 blur-[110px]"
+          className="absolute -right-20 -top-32 h-80 w-80 bg-[#166cea]/12 blur-[110px]"
           aria-hidden="true"
         />
 
@@ -134,11 +140,11 @@ export default async function OverallLeaderboardPage() {
                 {t(statusMessageKeys[leaderboard.status])}
               </span>
               <span className="inline-flex min-h-11 items-center justify-center gap-2 border border-white/12 bg-black/35 px-4 py-2 text-xs font-black uppercase tracking-[0.08em] text-white/60">
-                <Trophy className="h-4 w-4 text-[#ffd400]" aria-hidden="true" />
+                <Trophy className="h-4 w-4 text-[#29d9ff]" aria-hidden="true" />
                 {t("overall.eventCount", { count: orderedEvents.length })}
               </span>
               <span className="inline-flex min-h-11 items-center justify-center gap-2 border border-white/12 bg-black/35 px-4 py-2 text-xs font-black uppercase tracking-[0.08em] text-white/60">
-                <Users className="h-4 w-4 text-[#ffd400]" aria-hidden="true" />
+                <Users className="h-4 w-4 text-[#29d9ff]" aria-hidden="true" />
                 {t("overall.rankedCount", { count: rankedAthletes })}
               </span>
             </div>
@@ -150,7 +156,7 @@ export default async function OverallLeaderboardPage() {
         <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="mx-auto max-w-7xl border border-dashed border-white/20 bg-white/[0.025] p-10 text-center sm:p-14">
             <Trophy
-              className="mx-auto h-8 w-8 text-[#ffd400]"
+              className="mx-auto h-8 w-8 text-[#29d9ff]"
               aria-hidden="true"
             />
             <h2 className="sivar-display mt-5 text-3xl text-[#f2f0eb]">
@@ -185,13 +191,13 @@ export default async function OverallLeaderboardPage() {
                   <Link
                     key={event.eventId}
                     href={`/leaderboard/events/${event.eventId}`}
-                    className="group grid min-h-28 grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-4 border border-white/12 bg-[#0b0b0b] p-4 transition hover:border-[#ffd400]/55 hover:bg-white/[0.035]"
+                    className="group grid min-h-28 grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-4 border border-white/12 bg-[#0b0b0b] p-4 transition hover:border-[#29d9ff]/55 hover:bg-white/[0.035]"
                   >
-                    <span className="sivar-display text-4xl text-white/12 transition group-hover:text-[#ffd400]/30">
+                    <span className="sivar-display text-4xl text-white/12 transition group-hover:text-[#29d9ff]/30">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-xs font-black uppercase tracking-[0.12em] text-[#ff7a2f]">
+                      <span className="block text-xs font-black uppercase tracking-[0.12em] text-[#56a7fd]">
                         {t("overall.event", {
                           eventCode: event.eventCode,
                         })}
@@ -201,7 +207,7 @@ export default async function OverallLeaderboardPage() {
                       </span>
                     </span>
                     <ArrowRight
-                      className="h-5 w-5 text-[#ffd400] transition group-hover:translate-x-1"
+                      className="h-5 w-5 text-[#29d9ff] transition group-hover:translate-x-1"
                       aria-hidden="true"
                     />
                   </Link>
@@ -266,7 +272,7 @@ export default async function OverallLeaderboardPage() {
                                 <h4 className="truncate text-base font-black text-white">
                                   <Link
                                     href={`/athletes/${row.athleteId}`}
-                                    className="hover:text-[#ffd400] focus-visible:outline-2 focus-visible:outline-[#ffd400]"
+                                    className="hover:text-[#29d9ff] focus-visible:outline-2 focus-visible:outline-[#29d9ff]"
                                   >
                                     {row.athleteName}
                                   </Link>
@@ -278,7 +284,7 @@ export default async function OverallLeaderboardPage() {
                                 )}
                               </div>
                               <div className="text-right">
-                                <p className="text-xl font-black text-[#ffd400]">
+                                <p className="text-xl font-black text-[#29d9ff]">
                                   {row.totalPoints === null
                                     ? "—"
                                     : format.number(row.totalPoints)}
@@ -299,7 +305,7 @@ export default async function OverallLeaderboardPage() {
                                   <Link
                                     key={event.eventId}
                                     href={`/leaderboard/events/${event.eventId}`}
-                                    className="border border-white/10 bg-black/30 px-3 py-2 transition hover:border-[#ffd400]/45"
+                                    className="border border-white/10 bg-black/30 px-3 py-2 transition hover:border-[#29d9ff]/45"
                                   >
                                     <span className="block text-[0.68rem] font-black uppercase tracking-[0.08em] text-white/35">
                                       {t("overall.event", {
@@ -340,7 +346,7 @@ export default async function OverallLeaderboardPage() {
                               >
                                 <Link
                                   href={`/leaderboard/events/${event.eventId}`}
-                                  className="group inline-flex flex-col transition hover:text-[#ffd400]"
+                                  className="group inline-flex flex-col transition hover:text-[#29d9ff]"
                                 >
                                   <span>
                                     {t("overall.event", {
@@ -389,7 +395,7 @@ export default async function OverallLeaderboardPage() {
                                   <p className="font-black text-white">
                                     <Link
                                       href={`/athletes/${row.athleteId}`}
-                                      className="hover:text-[#ffd400] focus-visible:outline-2 focus-visible:outline-[#ffd400]"
+                                      className="hover:text-[#29d9ff] focus-visible:outline-2 focus-visible:outline-[#29d9ff]"
                                     >
                                       {row.athleteName}
                                     </Link>
@@ -440,7 +446,7 @@ export default async function OverallLeaderboardPage() {
                                   );
                                 })}
                                 <td className="px-5 py-4 text-right">
-                                  <p className="text-xl font-black text-[#ffd400]">
+                                  <p className="text-xl font-black text-[#29d9ff]">
                                     {row.totalPoints === null
                                       ? "—"
                                       : format.number(row.totalPoints)}

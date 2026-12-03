@@ -1,3 +1,4 @@
+import { LiveStandings } from "@/features/leaderboards/LiveStandings";
 import { CollapsibleSection } from "@/components/public/CollapsibleSection";
 import { notFound } from "next/navigation";
 import {
@@ -82,11 +83,11 @@ function statusClassName(status: LeaderboardStatus) {
   }
 
   if (status === "PUBLISHED") {
-    return "border-[#ffd400]/45 bg-[#ffd400]/10 text-[#ffe45c]";
+    return "border-[#29d9ff]/45 bg-[#29d9ff]/10 text-[#9ceeff]";
   }
 
   if (status === "UNDER_REVIEW") {
-    return "border-[#ff7a2f]/45 bg-[#ff5a00]/10 text-[#ff9a5f]";
+    return "border-[#56a7fd]/45 bg-[#166cea]/10 text-[#a4cbff]";
   }
 
   return "border-white/15 bg-white/[0.04] text-white/55";
@@ -94,7 +95,7 @@ function statusClassName(status: LeaderboardStatus) {
 
 function rankClassName(rank: number | null) {
   if (rank === 1) {
-    return "border-[#ffd400] bg-[#ffd400] text-black";
+    return "border-[#29d9ff] bg-[#29d9ff] text-black";
   }
 
   if (rank === 2) {
@@ -102,7 +103,7 @@ function rankClassName(rank: number | null) {
   }
 
   if (rank === 3) {
-    return "border-[#ff7a2f]/70 bg-[#ff5a00]/12 text-[#ff9a5f]";
+    return "border-[#56a7fd]/70 bg-[#166cea]/12 text-[#a4cbff]";
   }
 
   return "border-white/12 bg-black/30 text-white/55";
@@ -159,6 +160,9 @@ export default async function PublicEventLeaderboardPage({
   return (
     <main className="sivar-public min-h-screen bg-[#050505] text-white">
       <PublicNavbar />
+      <LiveStandings />
+      {rankedAthletes > 0 && leaderboard.categories.some(c=>c.rows.some(r=>r.rank === null)) &&
+        <p className="bg-sky-950 px-5 py-3 text-center text-sm text-cyan-100">{t("partial")}</p>}
 
       <header className="relative overflow-hidden border-b border-white/10 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div
@@ -166,7 +170,7 @@ export default async function PublicEventLeaderboardPage({
           aria-hidden="true"
         />
         <div
-          className="absolute -right-20 -top-32 h-80 w-80 bg-[#ff5a00]/12 blur-[110px]"
+          className="absolute -right-20 -top-32 h-80 w-80 bg-[#166cea]/12 blur-[110px]"
           aria-hidden="true"
         />
 
@@ -174,14 +178,14 @@ export default async function PublicEventLeaderboardPage({
           <div className="flex flex-wrap gap-3">
             <Link
               href="/leaderboard"
-              className="inline-flex min-h-10 items-center gap-2 border border-white/15 bg-black/35 px-4 py-2 text-xs font-black uppercase tracking-[0.08em] text-white/65 transition hover:border-[#ffd400]/50 hover:text-[#ffd400]"
+              className="inline-flex min-h-10 items-center gap-2 border border-white/15 bg-black/35 px-4 py-2 text-xs font-black uppercase tracking-[0.08em] text-white/65 transition hover:border-[#29d9ff]/50 hover:text-[#29d9ff]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {t("event.backToOverall")}
             </Link>
             <Link
               href={`/events#event-${leaderboard.eventId}`}
-              className="inline-flex min-h-10 items-center gap-2 border border-white/15 bg-black/35 px-4 py-2 text-xs font-black uppercase tracking-[0.08em] text-white/65 transition hover:border-[#ffd400]/50 hover:text-[#ffd400]"
+              className="inline-flex min-h-10 items-center gap-2 border border-white/15 bg-black/35 px-4 py-2 text-xs font-black uppercase tracking-[0.08em] text-white/65 transition hover:border-[#29d9ff]/50 hover:text-[#29d9ff]"
             >
               <Dumbbell className="h-4 w-4" aria-hidden="true" />
               {t("event.viewWorkout")}
@@ -201,7 +205,7 @@ export default async function PublicEventLeaderboardPage({
               </h1>
               <p className="mt-5 text-sm font-bold text-white/55 sm:text-base">
                 {eventT(scoreTypeMessageKeys[leaderboard.scoreType])}
-                <span className="mx-2 text-[#ffd400]">·</span>
+                <span className="mx-2 text-[#29d9ff]">·</span>
                 {eventT(
                   rankingDirectionMessageKeys[leaderboard.rankingDirection],
                 )}
@@ -220,7 +224,7 @@ export default async function PublicEventLeaderboardPage({
                 {t(statusMessageKeys[leaderboard.status])}
               </span>
               <span className="inline-flex min-h-11 items-center justify-center gap-2 border border-white/12 bg-black/35 px-4 py-2 text-xs font-black uppercase tracking-[0.08em] text-white/60">
-                <Users className="h-4 w-4 text-[#ffd400]" aria-hidden="true" />
+                <Users className="h-4 w-4 text-[#29d9ff]" aria-hidden="true" />
                 {t("event.rankedCount", { count: rankedAthletes })}
               </span>
             </div>
@@ -232,7 +236,7 @@ export default async function PublicEventLeaderboardPage({
         <section className="border-b border-white/10 px-4 py-8 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <div className="flex items-center gap-2">
-              <Trophy className="h-4 w-4 text-[#ffd400]" aria-hidden="true" />
+              <Trophy className="h-4 w-4 text-[#29d9ff]" aria-hidden="true" />
               <h2 className="text-xs font-black uppercase tracking-[0.13em] text-white/60">
                 {t("event.otherEvents")}
               </h2>
@@ -251,12 +255,12 @@ export default async function PublicEventLeaderboardPage({
                     aria-current={isCurrent ? "page" : undefined}
                     className={`group flex min-h-14 items-center justify-between gap-4 border px-4 py-3 transition ${
                       isCurrent
-                        ? "border-[#ffd400]/60 bg-[#ffd400]/10 text-[#ffe45c]"
-                        : "border-white/12 bg-[#0b0b0b] text-white/65 hover:border-[#ffd400]/45 hover:text-white"
+                        ? "border-[#29d9ff]/60 bg-[#29d9ff]/10 text-[#9ceeff]"
+                        : "border-white/12 bg-[#0b0b0b] text-white/65 hover:border-[#29d9ff]/45 hover:text-white"
                     }`}
                   >
                     <span className="min-w-0">
-                      <span className="block text-[0.68rem] font-black uppercase tracking-[0.1em] text-[#ff7a2f]">
+                      <span className="block text-[0.68rem] font-black uppercase tracking-[0.1em] text-[#56a7fd]">
                         {t("overall.event", { eventCode: event.eventCode })}
                       </span>
                       <span className="mt-0.5 block truncate text-sm font-black">
@@ -269,7 +273,7 @@ export default async function PublicEventLeaderboardPage({
                       </span>
                     ) : (
                       <ArrowRight
-                        className="h-4 w-4 shrink-0 text-[#ffd400] transition group-hover:translate-x-1"
+                        className="h-4 w-4 shrink-0 text-[#29d9ff] transition group-hover:translate-x-1"
                         aria-hidden="true"
                       />
                     )}
@@ -337,7 +341,7 @@ export default async function PublicEventLeaderboardPage({
                             <h4 className="truncate text-base font-black text-white">
                               <Link
                                 href={`/athletes/${row.athleteId}`}
-                                className="hover:text-[#ffd400] focus-visible:outline-2 focus-visible:outline-[#ffd400]"
+                                className="hover:text-[#29d9ff] focus-visible:outline-2 focus-visible:outline-[#29d9ff]"
                               >
                                 {row.athleteName}
                               </Link>
@@ -363,7 +367,7 @@ export default async function PublicEventLeaderboardPage({
                             <dt className="text-[0.68rem] font-black uppercase tracking-[0.08em] text-white/35">
                               {t("event.points")}
                             </dt>
-                            <dd className="mt-1 text-base font-black text-[#ffd400]">
+                            <dd className="mt-1 text-base font-black text-[#29d9ff]">
                               {row.placementPoints === null
                                 ? "—"
                                 : format.number(row.placementPoints)}
@@ -432,7 +436,7 @@ export default async function PublicEventLeaderboardPage({
                               <p className="font-black text-white">
                                 <Link
                                   href={`/athletes/${row.athleteId}`}
-                                  className="hover:text-[#ffd400] focus-visible:outline-2 focus-visible:outline-[#ffd400]"
+                                  className="hover:text-[#29d9ff] focus-visible:outline-2 focus-visible:outline-[#29d9ff]"
                                 >
                                   {row.athleteName}
                                 </Link>
@@ -458,7 +462,7 @@ export default async function PublicEventLeaderboardPage({
                             <td className="px-5 py-4 font-mono text-sm text-white/55">
                               {row.tiebreakDisplay ?? "—"}
                             </td>
-                            <td className="px-5 py-4 text-right text-lg font-black text-[#ffd400]">
+                            <td className="px-5 py-4 text-right text-lg font-black text-[#29d9ff]">
                               {row.placementPoints === null
                                 ? "—"
                                 : format.number(row.placementPoints)}

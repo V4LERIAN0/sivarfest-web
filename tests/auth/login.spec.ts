@@ -7,31 +7,32 @@ async function submit(page: Page, username: string, password = "test-password-12
 }
 
 for (const [username, destination] of [
-  ["judge", "/es/judge"], ["athlete", "/es/athlete"], ["admin", "/admin"],
+  ["judge", "/es/judge"], ["athlete", "/es/athlete"], ["admin", "/admin/competitions/1/events"],
 ] as const) {
   test(`${username}: login from another host reaches the protected portal`, async ({ page, context }) => {
-    await page.goto("/es/login");
+    await page.goto("/liftmas/es/login");
     const loginResponse = page.waitForResponse((r) => r.url().endsWith("/api/auth/login"));
     await submit(page, username);
     expect((await loginResponse).status()).toBe(200);
     await expect(page).toHaveURL(new RegExp(`${destination}$`));
     await expect(page.locator("#login-username")).toHaveCount(0);
-    const cookie = (await context.cookies()).find((c) => c.name === "sivarfest_token");
+    const cookie = (await context.cookies()).find((c) => c.name === "liftmas_session");
     expect(cookie?.domain).toBe("127.0.0.1");
     expect(cookie?.httpOnly).toBe(true);
+    expect(cookie?.path).toBe("/liftmas");
     await page.reload();
     await expect(page).toHaveURL(new RegExp(`${destination}$`));
   });
 }
 
 test("login also works on the alternate frontend host", async ({ page }) => {
-  await page.goto("http://localhost:3199/es/login");
+  await page.goto("http://localhost:3199/liftmas/es/login");
   await submit(page, "judge");
-  await expect(page).toHaveURL("http://localhost:3199/es/judge");
+  await expect(page).toHaveURL("http://localhost:3199/liftmas/es/judge");
 });
 
 test("wrong credentials retain the specific password error", async ({ page }) => {
-  await page.goto("/es/login");
+  await page.goto("/liftmas/es/login");
   await submit(page, "judge", "wrong-password");
   await expect(page.getByText("Correo electrónico o contraseña incorrectos.", { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/\/es\/login$/);
@@ -39,7 +40,7 @@ test("wrong credentials retain the specific password error", async ({ page }) =>
 
 for (const username of ["blocked", "mismatch", "unavailable", "http500"]) {
   test(`${username}: session or server failure does not silently redirect or blame password`, async ({ page }) => {
-    await page.goto("/es/login");
+    await page.goto("/liftmas/es/login");
     await submit(page, username);
     await expect(page.locator("form").getByRole("alert")).toBeVisible();
     await expect(page.getByText("Correo electrónico o contraseña incorrectos.", { exact: true })).toHaveCount(0);
@@ -49,15 +50,15 @@ for (const username of ["blocked", "mismatch", "unavailable", "http500"]) {
 }
 
 test("stale cookie is replaced and an already visited protected route can open", async ({ page, context }) => {
-  await context.addCookies([{ name: "sivarfest_token", value: "stale", url: "http://127.0.0.1:3199", httpOnly: true }]);
-  await page.goto("/es/judge");
+  await context.addCookies([{ name: "liftmas_session", value: "stale", url: "http://127.0.0.1:3199", httpOnly: true }]);
+  await page.goto("/liftmas/es/judge");
   await expect(page).toHaveURL(/\/es\/login$/);
   await submit(page, "judge");
   await expect(page).toHaveURL(/\/es\/judge$/);
 });
 
 test("forced password change verifies its new session and reaches the portal", async ({ page }) => {
-  await page.goto("/es/login");
+  await page.goto("/liftmas/es/login");
   await submit(page, "change");
   await expect(page).toHaveURL(/\/es\/change-password$/);
   await page.locator('[name="currentPassword"]').fill("test-password-123");
@@ -68,24 +69,24 @@ test("forced password change verifies its new session and reaches the portal", a
 });
 
 test("logout removes access to the protected portal", async ({ page }) => {
-  await page.goto("/es/login");
+  await page.goto("/liftmas/es/login");
   await submit(page, "judge");
   await expect(page).toHaveURL(/\/es\/judge$/);
   await page.getByRole("button", { name: "Cerrar sesión", exact: true }).click();
   await expect(page).toHaveURL(/\/es\/login$/);
-  await page.goto("/es/judge");
+  await page.goto("/liftmas/es/judge");
   await expect(page).toHaveURL(/\/es\/login$/);
 });
 
 test("server verification preserves duplicate cookie order used by the backend", async ({ request }) => {
-  const freshFirst = await request.get("/auth/session", {
-    headers: { Cookie: "sivarfest_token=judge; sivarfest_token=stale" },
+  const freshFirst = await request.get("/liftmas/auth/session", {
+    headers: { Cookie: "liftmas_session=judge; liftmas_session=stale" },
   });
   expect(freshFirst.status()).toBe(200);
   expect((await freshFirst.json()).id).toBe(1);
   expect(freshFirst.headers()["cache-control"]).toContain("no-store");
-  const staleFirst = await request.get("/auth/session", {
-    headers: { Cookie: "sivarfest_token=stale; sivarfest_token=judge" },
+  const staleFirst = await request.get("/liftmas/auth/session", {
+    headers: { Cookie: "liftmas_session=stale; liftmas_session=judge" },
   });
   expect(staleFirst.status()).toBe(401);
 });
@@ -98,7 +99,7 @@ test("slow JavaScript loading cannot submit the uninitialized login form", async
     await route.continue();
   });
   try {
-    await page.goto("/es/login", { waitUntil: "commit" });
+    await page.goto("/liftmas/es/login", { waitUntil: "commit" });
     await expect(page.locator("#login-username")).toBeDisabled();
     await expect(page.locator('button[type="submit"]')).toBeDisabled();
   } finally {
@@ -109,7 +110,7 @@ test("slow JavaScript loading cannot submit the uninitialized login form", async
 });
 
 test("English login keeps localized errors and destination", async ({ page }) => {
-  await page.goto("/en/login");
+  await page.goto("/liftmas/en/login");
   await submit(page, "judge", "wrong-password");
   await expect(page.getByText("Invalid email or password.", { exact: true })).toBeVisible();
   await submit(page, "judge");

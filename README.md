@@ -1,5 +1,7 @@
 # SIVARFEST Web
 
+**Liftmas · 5 de diciembre de 2026** — [Revisión local, operaciones y configuración](docs/liftmas-review.md).
+
 Next.js frontend for the SIVARFEST functional-fitness competition portal. It provides public competition information and the first administration workflows while consuming the separate Spring Boot REST API.
 
 ## Current scope

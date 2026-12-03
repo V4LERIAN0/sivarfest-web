@@ -133,7 +133,7 @@ export async function transitionScoreAction(
     }
   } catch (error) {
     return {
-      error: errorMessage(error, "The score status could not be updated."),
+      error: errorMessage(error, "No se pudo actualizar el estado."),
     };
   }
 
@@ -156,7 +156,7 @@ export async function getScoreAuditAction(
   } catch (error) {
     return {
       entries: [],
-      error: errorMessage(error, "The score history could not be loaded."),
+      error: errorMessage(error, "No se pudo cargar el historial."),
     };
   }
 }
@@ -174,16 +174,16 @@ function lifecycleReason(formData: FormData) {
 function lifecycleSuccessMessage(transition: ScoreLifecycleAction) {
   switch (transition) {
     case "VALIDATE":
-      return "Score validated.";
+      return "Marca validada.";
     case "REJECT":
-      return "Score rejected.";
+      return "Marca rechazada.";
     case "PUBLISH":
-      return "Score published.";
+      return "Marca publicada.";
     case "LOCK":
-      return "Score locked.";
+      return "Marca bloqueada.";
     case "UNLOCK":
-      return "Score unlocked.";
+      return "Marca desbloqueada.";
     case "REOPEN":
-      return "Score reopened as a draft.";
+      return "Marca reabierta como borrador.";
   }
 }

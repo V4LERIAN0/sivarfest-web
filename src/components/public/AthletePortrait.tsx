@@ -17,7 +17,7 @@ export function AthletePortrait({
       style={
         image ? { backgroundImage: `url(${JSON.stringify(image)})` } : undefined
       }
-      className={`flex shrink-0 items-center justify-center border border-white/20 bg-[#141414] bg-cover bg-center font-black text-[#ffd400] ${large ? "h-36 w-36 text-4xl sm:h-48 sm:w-48" : "h-14 w-14 text-lg"}`}
+      className={`flex shrink-0 items-center justify-center border border-white/20 bg-[#141414] bg-cover bg-center font-black text-[#29d9ff] ${large ? "h-36 w-36 text-4xl sm:h-48 sm:w-48" : "h-14 w-14 text-lg"}`}
     >
       {!image &&
         name

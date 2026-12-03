@@ -10,7 +10,7 @@ export default async function JudgeLayout({
     <main className="min-h-screen bg-slate-950 text-white">
       <header className="border-b border-slate-800">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/judge" className="text-lg font-black">SIVARFEST Judge</Link>
+          <Link href="/judge" className="text-lg font-black">Liftmas Judge</Link>
           <LogoutButton />
         </div>
       </header>

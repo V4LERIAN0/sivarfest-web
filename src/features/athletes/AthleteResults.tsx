@@ -26,9 +26,9 @@ export async function AthleteResults({
             <Link
               key={r.eventId}
               href={`/leaderboard/events/${r.eventId}`}
-              className="border border-white/15 bg-white/[0.025] p-5 transition hover:border-[#ffd400]/60 focus-visible:outline-2 focus-visible:outline-[#ffd400]"
+              className="border border-white/15 bg-white/[0.025] p-5 transition hover:border-[#29d9ff]/60 focus-visible:outline-2 focus-visible:outline-[#29d9ff]"
             >
-              <p className="text-xs font-black uppercase tracking-wider text-[#ffd400]">
+              <p className="text-xs font-black uppercase tracking-wider text-[#29d9ff]">
                 {eventNames.get(r.eventId) ?? t("results")}
               </p>
               <p className="mt-3 text-2xl font-black">

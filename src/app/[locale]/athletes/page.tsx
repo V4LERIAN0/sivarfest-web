@@ -28,7 +28,7 @@ export default async function AthletesPage() {
         description={t("publicList.description")}
         aside={
           <div className="flex min-w-56 items-center gap-4 border border-white/12 bg-black/45 px-5 py-4">
-            <Users className="h-6 w-6 text-[#ffd400]" aria-hidden="true" />
+            <Users className="h-6 w-6 text-[#29d9ff]" aria-hidden="true" />
             <div>
               <p className="sivar-display text-3xl text-white">
                 {format.number(athletes.length)}

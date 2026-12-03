@@ -76,6 +76,7 @@ export type HeatSeedingMode =
   | "OVERALL_STANDINGS";
 
 export interface HeatCategoryScheduleRequest {
+  capacity?: number;
   categoryId: number;
   firstHeatTime?: string;
 }

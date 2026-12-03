@@ -89,7 +89,7 @@ export function AnnouncementManager({
         </p>
         <button
           disabled={busy}
-          className="rounded bg-orange-500 px-5 py-3 font-black text-black disabled:opacity-50"
+          className="rounded bg-cyan-500 px-5 py-3 font-black text-black disabled:opacity-50"
         >
           {busy ? "Guardando…" : "Publicar aviso"}
         </button>
@@ -102,7 +102,7 @@ export function AnnouncementManager({
       <div className="space-y-3">
         {notices.map((n) => (
           <article key={n.id} className="rounded border border-slate-700 p-5">
-            <p className="text-xs text-orange-300">
+            <p className="text-xs text-cyan-300">
               {n.audience} · {n.published ? "Publicado" : "Oculto"}
             </p>
             <h2 className="mt-2 text-lg font-black">{n.title}</h2>

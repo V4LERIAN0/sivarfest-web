@@ -10,46 +10,46 @@ export function AdminSidebar() {
   const item = "rounded-lg px-3 py-2 hover:bg-slate-900 hover:text-white";
 
   return (
-    <aside className="flex min-h-screen w-64 flex-col border-r border-slate-800 bg-slate-950 p-5 text-white">
+    <aside className="flex w-full lg:min-h-screen lg:w-56 lg:shrink-0 flex-col border-r border-slate-800 bg-slate-950 p-5 text-white">
       <Link href="/admin" className="text-lg font-black">
-        SIVARFEST Admin
+        Liftmas Admin
       </Link>
-      <nav className="mt-8 flex flex-1 flex-col gap-2 text-sm text-slate-300">
+      <nav className="mt-3 flex flex-wrap lg:mt-8 lg:flex-1 lg:flex-col gap-2 text-sm text-slate-300">
         <Link href="/admin" className={item}>
-          Dashboard
+          Panel
         </Link>
         <Link href="/admin/competitions" className={item}>
-          Competitions
+          Competencias
         </Link>
         {competitionId && (
           <>
             <div className="my-2 border-t border-slate-800" />
             <p className="px-3 text-xs font-bold uppercase tracking-wider text-slate-500">
-              Current Competition
+              Competencia actual
             </p>
             <Link
               href={`/admin/competitions/${competitionId}/settings`}
               className={item}
             >
-              Settings
+              Configuración
             </Link>
             <Link
               href={`/admin/competitions/${competitionId}/categories`}
               className={item}
             >
-              Categories
+              Divisiones
             </Link>
             <Link
               href={`/admin/competitions/${competitionId}/athletes`}
               className={item}
             >
-              Athletes
+              Atletas
             </Link>
             <Link
               href={`/admin/competitions/${competitionId}/events`}
               className={item}
             >
-              Events
+              WODs
             </Link>
             <Link
               href={`/admin/competitions/${competitionId}/announcements`}
@@ -61,14 +61,14 @@ export function AdminSidebar() {
               href={`/admin/competitions/${competitionId}/judges`}
               className={item}
             >
-              Judges
+              Jueces
             </Link>
           </>
         )}
         <Link href="/" className={item}>
-          Public Site
+          Portal público
         </Link>
-        <div className="mt-auto border-t border-slate-800 pt-4">
+        <div className="lg:mt-auto lg:border-t border-slate-800 pt-4">
           <LogoutButton />
         </div>
       </nav>

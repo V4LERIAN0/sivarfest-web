@@ -23,7 +23,7 @@ export default async function EditHeatPage({
       >
         ← Back to heat management
       </Link>
-      <p className="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-orange-400">
+      <p className="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-cyan-400">
         Event {heat.eventCode}
       </p>
       <h1 className="mt-3 text-4xl font-black">Edit {heat.name}</h1>

@@ -22,7 +22,7 @@ export default async function ProfileEditorPage() {
         </div>
         <Link
           href={`/athletes/${data.profile.id}`}
-          className="text-sm font-black text-[#ffd400]"
+          className="text-sm font-black text-[#29d9ff]"
         >
           {t("publicProfile")} →
         </Link>

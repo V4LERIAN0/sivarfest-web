@@ -9,7 +9,7 @@ export default function AccountError({ reset }: { reset: () => void }) {
       </p>
       <button
         onClick={reset}
-        className="mt-5 min-h-12 border border-[#ffd400]/40 px-5 py-3 font-bold text-[#ffd400]"
+        className="mt-5 min-h-12 border border-[#29d9ff]/40 px-5 py-3 font-bold text-[#29d9ff]"
       >
         {t("retry")}
       </button>

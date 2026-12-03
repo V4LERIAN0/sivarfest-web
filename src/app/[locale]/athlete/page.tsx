@@ -1,3 +1,4 @@
+import { competitionDateTime, competitionTimeZone } from "@/lib/competition-time";
 import { AnnouncementList } from "@/features/announcements/AnnouncementList";
 import { CalendarDays, Trophy } from "lucide-react";
 import { getTranslations, getLocale } from "next-intl/server";
@@ -61,7 +62,7 @@ export default async function AthletePage() {
           <p className="mt-3 text-xs text-white/45">{t("localTime")}</p>
         </section>
         <aside className="self-start border border-white/15 bg-white/[0.025] p-6">
-          <Trophy className="h-6 w-6 text-[#ffd400]" />
+          <Trophy className="h-6 w-6 text-[#29d9ff]" />
           <p className="mt-5 text-xs uppercase tracking-wider text-white/55">
             {t("rank")}
           </p>
@@ -74,7 +75,7 @@ export default async function AthletePage() {
             {t("points")}:{" "}
             {data.standings?.scoredEvents ? data.standings.totalPoints : "—"}
           </p>
-          <div className="mt-6 flex flex-col gap-4 text-sm font-bold text-[#ffd400]">
+          <div className="mt-6 flex flex-col gap-4 text-sm font-bold text-[#29d9ff]">
             <Link href="/leaderboard">{t("leaderboard")} →</Link>
             <Link href="/events">{t("events")} →</Link>
             <Link href={`/athletes/${data.profile.id}`}>
@@ -113,19 +114,19 @@ async function Heat({
       ? new Intl.DateTimeFormat(locale, {
           dateStyle: "medium",
           timeStyle: "short",
-          timeZone: "UTC",
-        }).format(new Date(`${value}Z`))
+          timeZone: competitionTimeZone,
+        }).format(competitionDateTime(value))
       : t("notScheduled");
   return (
     <article
-      className={`border p-5 sm:p-6 ${prominent ? "border-[#ffd400]/40 bg-[#ffd400]/[0.04]" : "border-white/15 bg-white/[0.02]"}`}
+      className={`border p-5 sm:p-6 ${prominent ? "border-[#29d9ff]/40 bg-[#29d9ff]/[0.04]" : "border-white/15 bg-white/[0.02]"}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-black text-[#ffd400]">{heat.eventName}</p>
+          <p className="text-xs font-black text-[#29d9ff]">{heat.eventName}</p>
           <h3 className="sivar-display mt-2 text-3xl">{heat.heatName}</h3>
         </div>
-        <span className="border border-[#ffd400]/30 bg-[#ffd400]/10 px-3 py-2 font-black text-[#ffd400]">
+        <span className="border border-[#29d9ff]/30 bg-[#29d9ff]/10 px-3 py-2 font-black text-[#29d9ff]">
           {t("lane", { lane: heat.lane })}
         </span>
       </div>

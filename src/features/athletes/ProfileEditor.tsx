@@ -6,7 +6,7 @@ import { apiClient } from "@/lib/api-client";
 import { AthletePortrait } from "@/components/public/AthletePortrait";
 import type { AthleteSelf } from "./experience.types";
 const input =
-  "mt-2 min-h-12 w-full border border-white/20 bg-black px-4 py-3 text-base text-white focus:outline-2 focus:outline-[#ffd400]";
+  "mt-2 min-h-12 w-full border border-white/20 bg-black px-4 py-3 text-base text-white focus:outline-2 focus:outline-[#29d9ff]";
 export function ProfileEditor({ profile }: { profile: AthleteSelf }) {
   const t = useTranslations("AthleteArea");
   const router = useRouter();
@@ -94,7 +94,7 @@ export function ProfileEditor({ profile }: { profile: AthleteSelf }) {
               </label>
               <button
                 disabled={busy}
-                className="min-h-11 border border-[#ffd400]/40 px-4 py-2 font-bold text-[#ffd400] disabled:opacity-50"
+                className="min-h-11 border border-[#29d9ff]/40 px-4 py-2 font-bold text-[#29d9ff] disabled:opacity-50"
               >
                 {t("upload")}
               </button>
@@ -150,7 +150,7 @@ export function ProfileEditor({ profile }: { profile: AthleteSelf }) {
             name="showBodyMetrics"
             type="checkbox"
             defaultChecked={profile.showBodyMetrics}
-            className="h-5 w-5 shrink-0 accent-[#ffd400]"
+            className="h-5 w-5 shrink-0 accent-[#29d9ff]"
           />
           {t("showMetrics")}
         </label>
@@ -178,7 +178,7 @@ export function ProfileEditor({ profile }: { profile: AthleteSelf }) {
         </p>
       )}
       {message && (
-        <p role="status" className="text-[#ffd400]">
+        <p role="status" className="text-[#29d9ff]">
           {message}
         </p>
       )}

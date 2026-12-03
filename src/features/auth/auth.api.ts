@@ -1,3 +1,4 @@
+import { basePath } from "@/lib/liftmas";
 import { apiClient } from "@/lib/api-client";
 import type { LoginRequest, LoginResponse, MeResponse } from "./auth.types";
 
@@ -21,7 +22,7 @@ export async function confirmSession(expected: LoginResponse): Promise<MeRespons
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15_000);
   try {
-    response = await fetch("/auth/session", {
+    response = await fetch(basePath + "/auth/session", {
       credentials: "same-origin",
       cache: "no-store",
       signal: controller.signal,

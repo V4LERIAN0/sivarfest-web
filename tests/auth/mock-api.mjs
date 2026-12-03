@@ -60,12 +60,13 @@ createServer(async (req, res) => {
     if (!user) return reply(403, {});
     return reply(200, {
       profile: { id: 2, fullName: "Test Athlete", username: "athlete", categoryName: "RX", profilePhotoUrl: null },
-      heats: [], standings: null, competitionSlug: "sivarfest-2026",
+      heats: [], standings: null, competitionSlug: "liftmas-2026",
       competitionName: "Test competition", timezone: "America/El_Salvador",
     });
   }
+  if (path.endsWith("/announcements")) return reply(200, []);
   if (path.startsWith("/api/public/competitions/") && !path.endsWith("/events") && !path.endsWith("/athletes") && !path.endsWith("/categories")) {
-    return reply(200, { id: 1, name: "Test competition", slug: "sivarfest-2026", status: "PUBLISHED" });
+    return reply(200, { id: 1, name: "Test competition", slug: "liftmas-2026", status: "PUBLISHED" });
   }
   if (path.startsWith("/api/")) return reply(200, []);
   return reply(404, {});

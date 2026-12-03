@@ -1,3 +1,4 @@
+import { competitionCookie } from "@/lib/competition-cookie";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getServerApiUrl } from "@/lib/api-url";
@@ -12,7 +13,7 @@ type ServerSession =
 
 export async function readCurrentSessionServer(): Promise<ServerSession> {
   // Next's parsed cookies collapse duplicate names; forward the original header.
-  const cookieHeader = (await headers()).get("cookie") ?? "";
+  const cookieHeader = competitionCookie((await headers()).get("cookie"));
 
   if (!cookieHeader) {
     return { status: "unauthenticated" };

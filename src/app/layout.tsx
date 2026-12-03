@@ -6,9 +6,9 @@ import { DocumentLanguage } from "@/components/i18n/DocumentLanguage";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SIVARFEST 2026 | San Salvador",
+  title: "Liftmas 2026 | WodNSivar",
   description:
-    "SIVARFEST 2026 arrives at Centro Histórico de San Salvador on September 19.",
+    "Cross Training en WodNSivar el sábado 5 de diciembre. Consulta las pruebas, los heats y los resultados por división.",
 };
 
 export default async function RootLayout({

@@ -17,7 +17,7 @@ export function SponsorGrid({ instagramLabel }: SponsorGridProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={instagramLabel(sponsor.name)}
-          className="group overflow-hidden border border-white/12 bg-[#0b0b0b] transition hover:-translate-y-1 hover:border-[#ffd400]/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd400]"
+          className="group overflow-hidden border border-white/12 bg-[#0b0b0b] transition hover:-translate-y-1 hover:border-[#29d9ff]/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29d9ff]"
         >
           <div className="relative aspect-[4/3] overflow-hidden bg-[#f2f0eb]">
             <Image
@@ -34,7 +34,7 @@ export function SponsorGrid({ instagramLabel }: SponsorGridProps) {
               {sponsor.name}
             </span>
             <ArrowUpRight
-              className="h-4 w-4 shrink-0 text-[#ffd400] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              className="h-4 w-4 shrink-0 text-[#29d9ff] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               aria-hidden="true"
             />
           </div>

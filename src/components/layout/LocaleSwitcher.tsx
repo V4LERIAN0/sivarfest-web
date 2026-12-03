@@ -54,7 +54,7 @@ export function LocaleSwitcher() {
             onClick={() => switchLocale(availableLocale)}
             className={`flex h-8 min-w-9 items-center justify-center px-2 text-xs font-black uppercase transition disabled:cursor-wait disabled:opacity-60 ${
               isActive
-                ? "bg-[#ffd400] text-black"
+                ? "bg-[#29d9ff] text-black"
                 : "text-white/45 hover:text-white"
             }`}
           >
