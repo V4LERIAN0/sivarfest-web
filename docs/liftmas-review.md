@@ -32,8 +32,10 @@ npm ci
 $env:API_INTERNAL_URL = 'http://127.0.0.1:8186/api'
 $env:COMPETITION_COOKIE_NAME = 'liftmas_review'
 npm run build
-npm run start -- --hostname 127.0.0.1 --port 3106
+node ./node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3106
 ```
+
+Si la compilación ya terminó y apareció `Invalid project directory` al arrancar, ejecuta solo el último comando en la misma ventana del frontend. Mantén abierta la ventana de la API.
 
 Abre [Liftmas local](http://127.0.0.1:3106/liftmas) e inicia sesión con `admin@liftmas.test` y la contraseña elegida. Comprueba WODs, atletas, jueces, heats y resultados. La primera visita tiene cuatro divisiones y cero atletas. El plantel se carga en **Atletas**. Desde el panel se puede activar el acceso de atletas y crear jueces. Las credenciales temporales existentes requieren cambio de contraseña.
 
