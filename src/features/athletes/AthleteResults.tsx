@@ -1,3 +1,4 @@
+import { displayCompetitionScore } from "@/features/leaderboards/score-display";
 import { getTranslations } from "next-intl/server";
 import { getPublicEvents } from "@/features/events/events.api";
 import { Link } from "@/i18n/navigation";
@@ -32,7 +33,7 @@ export async function AthleteResults({
                 {eventNames.get(r.eventId) ?? t("results")}
               </p>
               <p className="mt-3 text-2xl font-black">
-                {r.scoreDisplay ?? "—"}
+                {displayCompetitionScore(r) ?? "—"}
               </p>
               <p className="mt-2 text-sm text-white/50">
                 #{r.rank ?? "—"} · {t("points")}: {r.placementPoints ?? "—"}

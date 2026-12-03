@@ -189,7 +189,7 @@
       "updated": "Actualizado {date}",
       "notYetUpdated": "Aún no se ha actualizado",
       "rankedCount": "{count, plural, one {# atleta clasificado} other {# atletas clasificados}}",
-      "otherEvents": "Leaderboards por evento",
+      "otherEvents": "Clasificaciones por WOD",
       "currentEvent": "Actual",
       "resultsEyebrow": "Resultados oficiales",
       "resultsTitle": "Posiciones por división",

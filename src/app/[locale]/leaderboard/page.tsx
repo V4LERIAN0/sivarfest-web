@@ -1,3 +1,4 @@
+import { displayCompetitionScore } from "@/features/leaderboards/score-display";
 import { LiveStandings } from "@/features/leaderboards/LiveStandings";
 import { CollapsibleSection } from "@/components/public/CollapsibleSection";
 import { Activity, ArrowRight, Trophy, Users } from "lucide-react";
@@ -313,7 +314,7 @@ export default async function OverallLeaderboardPage() {
                                       })}
                                     </span>
                                     <span className="mt-1 block font-mono text-sm font-bold text-white/80">
-                                      {result?.scoreDisplay ??
+                                      {displayCompetitionScore(result) ??
                                         t("overall.notEligible")}
                                     </span>
                                   </Link>
@@ -425,7 +426,7 @@ export default async function OverallLeaderboardPage() {
                                       className="px-5 py-4 text-center"
                                     >
                                       <p className="font-mono font-bold text-white/85">
-                                        {result?.scoreDisplay ??
+                                        {displayCompetitionScore(result) ??
                                           t("overall.notEligible")}
                                       </p>
                                       {hasPlacement ? (

@@ -1,5 +1,6 @@
 "use client";
 
+import { displayCompetitionScore } from "@/features/leaderboards/score-display";
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { isAxiosError } from "axios";
@@ -427,7 +428,7 @@ export function HeatScoreSheet({
           {group?.rows.map((r) => (
             <li key={r.athleteId} className="border-b border-slate-800 py-2">
               WOD {r.rank ? "#" + r.rank : "—"} · {r.athleteName} ·{" "}
-              {r.scoreId ? r.scoreDisplay : "Sin resultado"} {r.tiebreakDisplay}
+              {displayCompetitionScore(r) ?? "Sin resultado"} {r.tiebreakDisplay}
             </li>
           ))}
         </ul>

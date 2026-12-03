@@ -541,6 +541,7 @@ async function run(name, viewport) {
         exact: true,
       }),
     ).toBeVisible();
+    await expect(publicPage.getByText("52 reps", {exact: true}).filter({visible:true})).toHaveCount(2);
     await snap(publicPage, "standings");
     await page
       .getByRole("button", { name: "Cerrar sesión", exact: true })

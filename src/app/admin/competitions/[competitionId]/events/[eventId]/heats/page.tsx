@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { competitionDateTime, competitionTimeZone } from "@/lib/competition-time";
 import { getAdminEventLeaderboardPreview } from "@/features/leaderboards/leaderboards.api";
 import { ExperienceAction } from "@/features/athletes/ExperienceAction";
@@ -32,6 +33,7 @@ export default async function AdminHeatsPage({
   const route = await params;
   const competitionId = Number(route.competitionId);
   const eventId = Number(route.eventId);
+  const heatStatus = await getTranslations("Heats.status");
   const [competition, event, events, heats, athletes, categories] =
     await Promise.all([
       getAdminCompetitionById(competitionId),
@@ -109,7 +111,7 @@ export default async function AdminHeatsPage({
         <div>
           <h2 className="text-2xl font-black">Heats activos</h2>
           <p className="mt-1 text-sm text-slate-400">
-            {activeHeats.length} active · {historicalHeats.length} cancelled
+            {activeHeats.length} activos · {historicalHeats.length} cancelados
           </p>
         </div>
         <Link
@@ -276,7 +278,7 @@ export default async function AdminHeatsPage({
               </div>
               <div className="mt-5 border-t border-slate-800 pt-4">
                 <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
-                  Add athlete · lane · station
+                  Agregar atleta al carril o estación
                 </p>
                 <AssignAthleteForm
                   competitionId={competitionId}

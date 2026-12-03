@@ -1,3 +1,4 @@
+import { displayCompetitionScore } from "@/features/leaderboards/score-display";
 import { LiveStandings } from "@/features/leaderboards/LiveStandings";
 import { CollapsibleSection } from "@/components/public/CollapsibleSection";
 import { notFound } from "next/navigation";
@@ -360,7 +361,7 @@ export default async function PublicEventLeaderboardPage({
                               {t("event.score")}
                             </dt>
                             <dd className="mt-1 font-mono text-base font-bold text-white">
-                              {row.scoreDisplay ?? t("event.noScore")}
+                              {displayCompetitionScore(row) ?? t("event.noScore")}
                             </dd>
                           </div>
                           <div className="border-b border-white/10 p-3">
@@ -449,7 +450,7 @@ export default async function PublicEventLeaderboardPage({
                             </td>
                             <td className="px-5 py-4">
                               <p className="font-mono text-base font-bold text-white/90">
-                                {row.scoreDisplay ?? t("event.noScore")}
+                                {displayCompetitionScore(row) ?? t("event.noScore")}
                               </p>
                               {row.scoreStatus && (
                                 <p className="mt-1 text-xs text-white/35">

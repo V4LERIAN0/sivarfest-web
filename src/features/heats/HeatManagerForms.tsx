@@ -332,7 +332,7 @@ export function AssignAthleteForm({
       </div>
       <label className="flex items-center gap-2 text-xs text-slate-300 md:col-span-2">
         <input name="allowCapacityOverride" type="checkbox" />
-        Allow capacity override
+        Permitir exceder los cupos
       </label>
       <Feedback state={state} />
     </form>
@@ -361,7 +361,7 @@ export function AssignmentPositionForm({
   return (
     <form action={action} className="flex flex-wrap items-end gap-2">
       <label className="text-xs text-slate-400">
-        Lane / station
+        Carril o estación
         <input
           name="positionNumber"
           type="number"
