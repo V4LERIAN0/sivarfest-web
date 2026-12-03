@@ -139,7 +139,7 @@ export default async function AdminHeatsPage({
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-xl font-black">{heat.name}</h3>
-                    <Tag>{heat.status.replaceAll("_", " ")}</Tag>
+                    <Tag>{heatStatus(heat.status)}</Tag>
                     <Tag>
                       {heat.assignedCount}/{heat.capacity} athletes
                     </Tag>
