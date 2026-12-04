@@ -19,6 +19,9 @@ test("the landing, sponsor marks, venue links and Spanish login render under /li
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(el => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0)).toBe(true);
   }
+  await expect(partners.getByRole("link")).toHaveCount(10);
+  await expect(partners.getByRole("link", { name: "El Granjero (Instagram)" })).toHaveAttribute("href", "https://www.instagram.com/huevoselgranjero/");
+  await expect(partners.getByRole("link", { name: "RUCO Coffee Spot (Instagram)" })).toHaveAttribute("href", "https://www.instagram.com/ruco_coffee/");
   for (const link of await partners.getByRole("link").all()) {
     await expect(link).toHaveAttribute("href", /^https:\/\/www\.instagram\.com\/[\w.]+\/$/);
   }
