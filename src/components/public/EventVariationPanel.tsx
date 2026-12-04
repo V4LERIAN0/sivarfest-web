@@ -54,7 +54,7 @@ export function EventVariationPanel({ event }: { event: EventPublicResponse }) {
         <section className="mt-7 border-y border-white/10 py-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.14em] text-[#ffd400]">
+              <p className="text-xs font-black uppercase tracking-[0.14em] text-[#29d9ff]">
                 {t("chooseVariation")}
               </p>
               <p className="mt-2 text-sm leading-6 text-white/45">
@@ -82,8 +82,8 @@ export function EventVariationPanel({ event }: { event: EventPublicResponse }) {
                     }
                     className={`min-h-11 border px-3 py-2 text-xs font-black uppercase tracking-[0.08em] transition sm:px-4 ${
                       selected
-                        ? "border-[#ffd400] bg-[#ffd400] text-black"
-                        : "border-white/15 bg-white/[0.025] text-white/60 hover:border-[#ffd400]/60 hover:text-[#ffe45c]"
+                        ? "border-[#29d9ff] bg-[#29d9ff] text-black"
+                        : "border-white/15 bg-white/[0.025] text-white/60 hover:border-[#29d9ff]/60 hover:text-[#9ceeff]"
                     }`}
                   >
                     {variation.label}
@@ -116,6 +116,7 @@ export function EventVariationPanel({ event }: { event: EventPublicResponse }) {
             )}
           </div>
 
+          {event.tiebreakInstructions && <p className="mt-4 max-w-3xl text-cyan-200">{event.tiebreakInstructions}</p>}
           {description && (
             <p className="mt-4 max-w-3xl text-base leading-7 text-white/60">
               {description}
@@ -128,7 +129,7 @@ export function EventVariationPanel({ event }: { event: EventPublicResponse }) {
                 <CollapsibleSection
                   defaultOpen
                   title={
-                    <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.14em] text-[#ffd400]">
+                    <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.14em] text-[#29d9ff]">
                       <Dumbbell className="h-4 w-4" aria-hidden="true" />
                       {t("workout")}
                     </h3>
@@ -144,7 +145,7 @@ export function EventVariationPanel({ event }: { event: EventPublicResponse }) {
                 <CollapsibleSection
                   defaultOpen
                   title={
-                    <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.14em] text-[#ffd400]">
+                    <h3 className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.14em] text-[#29d9ff]">
                       <ListChecks className="h-4 w-4" aria-hidden="true" />
                       {t("standards")}
                     </h3>

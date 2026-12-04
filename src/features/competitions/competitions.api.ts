@@ -1,3 +1,4 @@
+import { competitionSlug } from "@/lib/liftmas";
 import { apiClient } from "@/lib/api-client";
 import {
   serverApiDelete,
@@ -13,7 +14,7 @@ import {
 } from "./competitions.types";
 
 const COMPETITION_SLUG =
-  process.env.NEXT_PUBLIC_COMPETITION_SLUG ?? "sivarfest-2026";
+  competitionSlug;
 
 export async function getPublicCompetition() {
   const response = await apiClient.get<CompetitionResponse>(

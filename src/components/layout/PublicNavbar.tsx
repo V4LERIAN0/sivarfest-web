@@ -1,4 +1,5 @@
 "use client";
+import { logo } from "@/lib/liftmas";
 
 import Image from "next/image";
 import { AtSign } from "lucide-react";
@@ -14,7 +15,7 @@ type PublicNavbarProps = {
   athleteAccount?: boolean;
 };
 
-const INSTAGRAM_URL = "https://www.instagram.com/sivarfest5.0/";
+const INSTAGRAM_URL = "https://www.instagram.com/liftmas_/";
 
 const desktopNavItems = [
   { href: "/athletes", label: "athletes" },
@@ -28,6 +29,7 @@ const mobileNavItems = [
   { href: "/athletes", label: "athletes" },
   { href: "/events", label: "events" },
   { href: "/heats", label: "heats" },
+  { href: "/leaderboard", label: "leaderboard" },
   { href: "/login", label: "login" },
 ] as const;
 
@@ -51,10 +53,10 @@ export function PublicNavbar({
             className="group flex shrink-0 items-center"
           >
             <Image
-              src="/brand/sivarfest-logo.png"
-              alt="SIVARFEST"
-              width={1080}
-              height={1080}
+              src={logo}
+              alt="Liftmas"
+              width={150}
+              height={150}
               priority
               className="h-12 w-16 object-contain transition group-hover:opacity-80 md:h-14 md:w-20"
             />
@@ -71,7 +73,7 @@ export function PublicNavbar({
                   key={item.href}
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`border-b-2 py-3 text-xs font-black uppercase tracking-[0.11em] transition hover:text-[#ffd400] ${isActive(item.href) ? "border-[#ffd400] text-[#ffd400]" : "border-transparent text-white/65"}`}
+                  className={`border-b-2 py-3 text-xs font-black uppercase tracking-[0.11em] transition hover:text-[#29d9ff] ${isActive(item.href) ? "border-[#29d9ff] text-[#29d9ff]" : "border-transparent text-white/65"}`}
                 >
                   {t(item.label)}
                 </Link>
@@ -85,7 +87,7 @@ export function PublicNavbar({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t("instagram")}
-                className="hidden h-10 w-10 items-center justify-center border border-white/15 bg-white/5 text-white/70 transition hover:border-[#ffd400]/50 hover:text-[#ffd400] sm:inline-flex"
+                className="hidden h-10 w-10 items-center justify-center border border-white/15 bg-white/5 text-white/70 transition hover:border-[#29d9ff]/50 hover:text-[#29d9ff] sm:inline-flex"
               >
                 <AtSign className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -98,14 +100,14 @@ export function PublicNavbar({
         {!athleteAccount && (
           <nav
             aria-label={t("mobilePrimary")}
-            className="grid grid-cols-4 border-t border-white/8 lg:hidden"
+            className="grid grid-cols-5 border-t border-white/8 lg:hidden"
           >
             {mobileNavItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`border-b-2 px-1 py-3 text-center text-xs font-black uppercase tracking-[0.04em] transition hover:text-[#ffd400] ${isActive(item.href) ? "border-[#ffd400] text-[#ffd400]" : "border-transparent text-white/60"}`}
+                className={`border-b-2 px-1 py-3 text-center text-[10px] font-black uppercase sm:text-xs transition hover:text-[#29d9ff] ${isActive(item.href) ? "border-[#29d9ff] text-[#29d9ff]" : "border-transparent text-white/60"}`}
               >
                 {t(item.label)}
               </Link>

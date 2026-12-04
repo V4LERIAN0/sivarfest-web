@@ -31,7 +31,7 @@ interface ScoreEntryFormProps {
 }
 
 const field =
-  "mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none ring-orange-500 focus:ring-2";
+  "mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none ring-cyan-500 focus:ring-2";
 
 export function ScoreEntryForm({
   competitionId,
@@ -83,7 +83,7 @@ export function ScoreEntryForm({
     <details className="min-w-56">
       <summary className="cursor-pointer list-none">
         <p className="font-bold">{displayValue}</p>
-        <p className="mt-1 text-xs font-bold text-orange-300">
+        <p className="mt-1 text-xs font-bold text-cyan-300">
           {score ? "Edit score" : "Enter score"}
         </p>
       </summary>
@@ -253,7 +253,7 @@ export function ScoreEntryForm({
           </Field>
         )}
 
-        <Field label="Notes">
+        <Field label="Notas">
           <textarea
             name="notes"
             defaultValue={score?.notes ?? ""}
@@ -306,7 +306,7 @@ function SubmitButton({
   return (
     <button
       disabled={pending}
-      className="w-full rounded-lg bg-orange-500 px-3 py-2 text-xs font-black text-black hover:bg-orange-400 disabled:opacity-50"
+      className="w-full rounded-lg bg-cyan-500 px-3 py-2 text-xs font-black text-black hover:bg-cyan-400 disabled:opacity-50"
     >
       {pending
         ? "Saving..."

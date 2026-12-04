@@ -28,6 +28,7 @@ interface LifecycleActionDefinition {
 }
 
 interface ScoreLifecycleActionsProps {
+  heatMode?: boolean;
   competitionId: number;
   score: ScoreResponse;
 }
@@ -51,9 +52,9 @@ const toneClasses: Record<ActionTone, string> = {
 
 export function ScoreLifecycleActions({
   competitionId,
-  score,
+  score, heatMode,
 }: ScoreLifecycleActionsProps) {
-  const actions = actionsForStatus(score.status);
+  const actions = actionsForStatus(score.status).filter(action => !heatMode || action.transition !== "PUBLISH");
 
   return (
     <div className="space-y-2">
@@ -123,9 +124,9 @@ function LifecycleActionForm({
             rows={3}
             placeholder={
               definition.reasonPlaceholder ??
-              "Reason for this action"
+              "Motivo de la acción"
             }
-            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-xs text-white outline-none ring-orange-500 focus:ring-2"
+            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-xs text-white outline-none ring-cyan-500 focus:ring-2"
           />
 
           <SubmitButton
@@ -165,7 +166,7 @@ function SubmitButton({
       disabled={pending}
       className={`${buttonBase} ${toneClasses[tone]}`}
     >
-      {pending ? "Working..." : label}
+      {pending ? "Procesando…" : label}
     </button>
   );
 }
@@ -203,15 +204,15 @@ function actionsForStatus(
       return [
         {
           transition: "VALIDATE",
-          label: "Validate",
+          label: "Validar",
           tone: "primary",
         },
         {
           transition: "REJECT",
-          label: "Reject",
+          label: "Rechazar",
           tone: "danger",
           reasonRequired: true,
-          reasonPlaceholder: "Why is this score being rejected?",
+          reasonPlaceholder: "¿Por qué se rechaza esta marca?",
         },
       ];
 
@@ -219,17 +220,17 @@ function actionsForStatus(
       return [
         {
           transition: "PUBLISH",
-          label: "Publish",
+          label: "Publicar",
           tone: "success",
           confirmMessage:
-            "Publish this score to the public leaderboard?",
+            "¿Publicar este resultado?",
         },
         {
           transition: "REJECT",
-          label: "Reject",
+          label: "Rechazar",
           tone: "danger",
           reasonRequired: true,
-          reasonPlaceholder: "Why is this score being rejected?",
+          reasonPlaceholder: "¿Por qué se rechaza esta marca?",
         },
       ];
 
@@ -237,7 +238,7 @@ function actionsForStatus(
       return [
         {
           transition: "VALIDATE",
-          label: "Validate",
+          label: "Validar",
           tone: "primary",
         },
       ];
@@ -246,19 +247,19 @@ function actionsForStatus(
       return [
         {
           transition: "LOCK",
-          label: "Lock",
+          label: "Bloquear",
           tone: "warning",
           confirmMessage:
-            "Lock this score against further changes?",
+            "¿Bloquear el resultado para impedir cambios?",
         },
         {
           transition: "REOPEN",
-          label: "Reopen",
+          label: "Reabrir",
           tone: "danger",
           reasonRequired: true,
-          reasonPlaceholder: "Why is this score being reopened?",
+          reasonPlaceholder: "¿Por qué se reabre esta marca?",
           confirmMessage:
-            "Reopen this score as a draft? It will be removed from the public leaderboard.",
+            "¿Reabrir como borrador? La marca se retirará de la clasificación pública.",
         },
       ];
 
@@ -266,10 +267,10 @@ function actionsForStatus(
   return [
     {
       transition: "UNLOCK",
-      label: "Unlock",
+      label: "Desbloquear",
       tone: "neutral",
       reasonRequired: true,
-      reasonPlaceholder: "Why is this score being unlocked?",
+      reasonPlaceholder: "¿Por qué se desbloquea esta marca?",
     },
   ];
   }

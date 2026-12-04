@@ -1,3 +1,7 @@
+import { displayHeatName } from "@/features/heats/heat-display";
+import { getTranslations } from "next-intl/server";
+import { competitionDateTime, competitionTimeZone } from "@/lib/competition-time";
+import { getAdminEventLeaderboardPreview } from "@/features/leaderboards/leaderboards.api";
 import { ExperienceAction } from "@/features/athletes/ExperienceAction";
 import { getAdminAthletes } from "@/features/athletes/athletes.api";
 import { getAdminCategories } from "@/features/categories/categories.api";
@@ -30,6 +34,7 @@ export default async function AdminHeatsPage({
   const route = await params;
   const competitionId = Number(route.competitionId);
   const eventId = Number(route.eventId);
+  const heatStatus = await getTranslations("Heats.status");
   const [competition, event, events, heats, athletes, categories] =
     await Promise.all([
       getAdminCompetitionById(competitionId),
@@ -39,6 +44,11 @@ export default async function AdminHeatsPage({
       getAdminAthletes(competitionId),
       getAdminCategories(competitionId),
     ]);
+  const source = events.find(e => e.eventCode === "1");
+  const previousBoard = event.eventCode === "2" && source ? await getAdminEventLeaderboardPreview(competitionId, source.id) : null;
+  const missingByCategory = Object.fromEntries((previousBoard?.categories ?? []).map(c => [
+    c.categoryId, c.rows.filter(r=>r.rank === null).map(r=>r.athleteName)
+  ]));
   const activeHeats = heats.filter((heat) => heat.status !== "CANCELLED");
   const [judges, assignmentLists] = await Promise.all([
     getAdminJudges(competitionId),
@@ -64,28 +74,29 @@ export default async function AdminHeatsPage({
         href={`/admin/competitions/${competitionId}/events`}
         className="text-sm font-bold text-slate-400 hover:text-white"
       >
-        ← Back to events
+        ← Volver a los WODs
       </Link>
       <div className="mt-8">
-        <p className="text-sm font-bold uppercase tracking-[0.3em] text-orange-400">
-          {competition.name} · Event {event.eventCode}
+        <p className="text-sm font-bold uppercase tracking-[0.3em] text-cyan-400">
+          {competition.name} — Event {event.eventCode}
         </p>
-        <h1 className="mt-3 text-4xl font-black">Heat management</h1>
+        <h1 className="mt-3 text-4xl font-black">Administrar heats</h1>
         <p className="mt-2 text-slate-400">
-          {event.name} · Schedule heats, place athletes, and manage lanes.
+          {event.name} — Horarios, atletas y carriles.
         </p>
       </div>
 
-      <div className="mt-8 grid gap-6 xl:grid-cols-2">
-        <Panel title="Create one heat">
+      <div className="mt-8 grid gap-6">
+        <Panel title="Crear un heat">
           <CreateHeatForm
             competitionId={competitionId}
             eventId={eventId}
             nextHeatNumber={maxNumber + 1}
           />
         </Panel>
-        <Panel title="Category heat generation">
+        <Panel title="Generación de heats por división">
           <GenerateHeatsForm
+            missingByCategory={missingByCategory}
             competitionId={competitionId}
             eventId={eventId}
             categories={categories}
@@ -99,16 +110,16 @@ export default async function AdminHeatsPage({
 
       <div className="mt-10 flex items-end justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-black">Active heats</h2>
+          <h2 className="text-2xl font-black">Heats activos</h2>
           <p className="mt-1 text-sm text-slate-400">
-            {activeHeats.length} active · {historicalHeats.length} cancelled
+            {activeHeats.length} activos — {historicalHeats.length} cancelados
           </p>
         </div>
         <Link
           href="/heats"
-          className="text-sm font-bold text-orange-400 hover:text-orange-300"
+          className="text-sm font-bold text-cyan-400 hover:text-cyan-300"
         >
-          View public schedule →
+          Ver horario público →
         </Link>
       </div>
 
@@ -128,15 +139,15 @@ export default async function AdminHeatsPage({
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-xl font-black">{heat.name}</h3>
-                    <Tag>{heat.status.replaceAll("_", " ")}</Tag>
+                    <h3 className="text-xl font-black">{displayHeatName(heat.name)}</h3>
+                    <Tag>{heatStatus(heat.status)}</Tag>
                     <Tag>
                       {heat.assignedCount}/{heat.capacity} athletes
                     </Tag>
                     <Tag>
                       {heatCategory?.categoryName ?? "Unassigned category"}
                     </Tag>
-                    {!heat.publicVisible && <Tag>Private</Tag>}
+                    {!heat.publicVisible && <Tag>Privado</Tag>}
                   </div>
                   <p className="mt-2 text-sm text-slate-400">
                     {formatDateTime(heat.scheduledTime)}
@@ -147,7 +158,7 @@ export default async function AdminHeatsPage({
                     href={`/admin/competitions/${competitionId}/events/${eventId}/heats/${heat.id}/edit`}
                     className="rounded-lg border border-slate-700 px-3 py-2 text-xs font-bold hover:bg-slate-800"
                   >
-                    Edit
+                    Editar
                   </Link>
                   <form
                     action={cancelHeatAction.bind(
@@ -158,7 +169,7 @@ export default async function AdminHeatsPage({
                     )}
                   >
                     <button className="rounded-lg border border-red-500/40 px-3 py-2 text-xs font-bold text-red-200 hover:bg-red-500/10">
-                      Cancel
+                      Cancelar
                     </button>
                   </form>
                 </div>
@@ -168,12 +179,12 @@ export default async function AdminHeatsPage({
                 <table className="w-full min-w-3xl text-left text-sm">
                   <thead className="text-xs uppercase tracking-wide text-slate-500">
                     <tr>
-                      <th className="pb-3">Athlete</th>
-                      <th className="pb-3">Category</th>
+                      <th className="pb-3">Atleta</th>
+                      <th className="pb-3">División</th>
                       <th className="pb-3">Check-in</th>
-                      <th className="pb-3">Position</th>
-                      <th className="pb-3">Judge</th>
-                      <th className="pb-3 text-right">Action</th>
+                      <th className="pb-3">Carril</th>
+                      <th className="pb-3">Juez</th>
+                      <th className="pb-3 text-right">Acción</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -184,7 +195,7 @@ export default async function AdminHeatsPage({
                       >
                         <td className="py-3 font-bold">
                           {assignment.bibNumber
-                            ? `#${assignment.bibNumber} · `
+                            ? `#${assignment.bibNumber} — `
                             : ""}
                           {assignment.athleteName}
                         </td>
@@ -231,7 +242,7 @@ export default async function AdminHeatsPage({
                                 )}
                               >
                                 <button className="text-xs font-bold text-red-300 hover:text-red-200">
-                                  Remove judge
+                                  Retirar juez
                                 </button>
                               </form>
                             )}
@@ -247,7 +258,7 @@ export default async function AdminHeatsPage({
                             )}
                           >
                             <button className="text-xs font-bold text-red-300 hover:text-red-200">
-                              Remove
+                              Retirar
                             </button>
                           </form>
                         </td>
@@ -268,7 +279,7 @@ export default async function AdminHeatsPage({
               </div>
               <div className="mt-5 border-t border-slate-800 pt-4">
                 <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
-                  Add athlete · lane · station
+                  Agregar atleta al carril o estación
                 </p>
                 <AssignAthleteForm
                   competitionId={competitionId}
@@ -303,8 +314,8 @@ export default async function AdminHeatsPage({
           <div className="mt-4 space-y-2 text-sm text-slate-400">
             {historicalHeats.map((heat) => (
               <p key={heat.id}>
-                Heat {heat.heatNumber}: {heat.name} · {heat.assignedCount}{" "}
-                stored assignments · hidden publicly
+                Heat {heat.heatNumber}: {displayHeatName(heat.name)} — {heat.assignedCount}{" "}
+                stored assignments — hidden publicly
               </p>
             ))}
           </div>
@@ -336,9 +347,10 @@ function Tag({ children }: { children: React.ReactNode }) {
   );
 }
 function formatDateTime(value: string | null) {
-  if (!value) return "Time not scheduled";
-  return new Intl.DateTimeFormat("en", {
+  if (!value) return "Hora por definir";
+  return new Intl.DateTimeFormat("es-SV", {
+    timeZone: competitionTimeZone,
     dateStyle: "medium",
     timeStyle: "short",
-  }).format(new Date(value));
+  }).format(competitionDateTime(value));
 }

@@ -228,7 +228,7 @@ export function AthleteDirectory({
                 >
                   {division.name}
                 </h3>
-                <span className="border border-[#ffd400]/30 bg-[#ffd400]/10 px-2.5 py-1 text-xs font-black uppercase tracking-[0.1em] text-[#ffe45c]">
+                <span className="border border-[#29d9ff]/30 bg-[#29d9ff]/10 px-2.5 py-1 text-xs font-black uppercase tracking-[0.1em] text-[#9ceeff]">
                   {t("athleteCount", { count: divisionAthleteCount })}
                 </span>
               </div>
@@ -298,7 +298,7 @@ export function AthleteDirectory({
                                     }
                                   : undefined
                               }
-                              className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 bg-[#171717] bg-cover bg-center text-xs font-black text-[#ffd400]"
+                              className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 bg-[#171717] bg-cover bg-center text-xs font-black text-[#29d9ff]"
                               aria-hidden={!athlete.profilePhotoUrl}
                             >
                               {!athlete.profilePhotoUrl &&
@@ -309,12 +309,12 @@ export function AthleteDirectory({
                               <p className="truncate text-sm font-black text-white sm:text-base">
                                 <Link
                                   href={`/athletes/${athlete.id}`}
-                                  className="hover:text-[#ffd400] focus-visible:outline-2 focus-visible:outline-[#ffd400]"
+                                  className="hover:text-[#29d9ff] focus-visible:outline-2 focus-visible:outline-[#29d9ff]"
                                 >
                                   {athlete.fullName}{" "}
                                   <span
                                     aria-hidden="true"
-                                    className="text-[#ffd400]"
+                                    className="text-[#29d9ff]"
                                   >
                                     ↗
                                   </span>
@@ -344,7 +344,7 @@ export function AthleteDirectory({
                           onClick={() => toggleCategory(categoryStateKey)}
                           aria-expanded={isExpanded}
                           aria-controls={listId}
-                          className="flex min-h-11 w-full items-center justify-center gap-2 border border-[#ffd400]/35 bg-[#ffd400]/[0.07] px-3 py-2 text-xs font-black uppercase tracking-[0.08em] text-[#ffe45c] transition hover:border-[#ffd400]/70 hover:bg-[#ffd400]/[0.12]"
+                          className="flex min-h-11 w-full items-center justify-center gap-2 border border-[#29d9ff]/35 bg-[#29d9ff]/[0.07] px-3 py-2 text-xs font-black uppercase tracking-[0.08em] text-[#9ceeff] transition hover:border-[#29d9ff]/70 hover:bg-[#29d9ff]/[0.12]"
                         >
                           {isExpanded
                             ? t("showFewerAthletes", { count: initialLimit })

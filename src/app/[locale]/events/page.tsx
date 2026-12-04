@@ -1,3 +1,4 @@
+import { competitionSlug } from "@/lib/liftmas";
 import { AnnouncementList } from "@/features/announcements/AnnouncementList";
 import { ArrowRight, CalendarClock, Dumbbell, Trophy } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -37,19 +38,18 @@ export default async function EventsPage() {
       <PublicNavbar />
       <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
         <AnnouncementList
-          path={`/public/competitions/${process.env.NEXT_PUBLIC_COMPETITION_SLUG ?? "sivarfest-2026"}/announcements`}
+          path={`/public/competitions/${competitionSlug}/announcements`}
         />
       </div>
 
       <PublicPageHeader
-        eyebrow={t("publicList.eyebrow")}
         title={t("publicList.title")}
         description={t("publicList.description")}
         aside={
           <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
             <Link
               href="/heats"
-              className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/18 bg-white/[0.035] px-5 py-3 text-sm font-black uppercase tracking-[0.08em] text-white/75 transition hover:border-[#ffd400]/55 hover:text-[#ffe45c]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/18 bg-white/[0.035] px-5 py-3 text-sm font-black uppercase tracking-[0.08em] text-white/75 transition hover:border-[#29d9ff]/55 hover:text-[#9ceeff]"
             >
               <CalendarClock className="h-4 w-4" aria-hidden="true" />
               {t("publicList.viewSchedule")}
@@ -70,7 +70,7 @@ export default async function EventsPage() {
           {orderedEvents.length === 0 ? (
             <div className="border border-dashed border-white/20 bg-white/[0.025] p-10 text-center sm:p-14">
               <Dumbbell
-                className="mx-auto h-8 w-8 text-[#ffd400]"
+                className="mx-auto h-8 w-8 text-[#29d9ff]"
                 aria-hidden="true"
               />
               <h2 className="sivar-display mt-5 text-3xl">
@@ -96,13 +96,10 @@ export default async function EventsPage() {
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <div>
-                          <p className="sivar-kicker">
+                          <h2 className="sivar-display mt-2 text-3xl leading-[1.1] text-[#f2f0eb] sm:text-4xl">
                             {t("publicList.event", {
                               eventCode: event.eventCode,
-                            })}
-                          </p>
-                          <h2 className="sivar-display mt-2 text-3xl leading-[1.1] text-[#f2f0eb] sm:text-4xl">
-                            {event.name}
+                            })}: {event.name}
                           </h2>
                           <p className="mt-2 text-sm font-bold text-white/55">
                             {t(scoreTypeMessageKeys[event.scoreType])}
@@ -118,7 +115,7 @@ export default async function EventsPage() {
                         {event.scoreVisible && event.status !== "DRAFT" ? (
                           <Link
                             href={`/leaderboard/events/${event.id}`}
-                            className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#ffd400] px-5 py-3 text-sm font-black uppercase tracking-[0.08em] text-black transition hover:bg-[#ffe45c]"
+                            className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#29d9ff] px-5 py-3 text-sm font-black uppercase tracking-[0.08em] text-black transition hover:bg-[#9ceeff]"
                           >
                             <Trophy className="h-4 w-4" aria-hidden="true" />
                             {t("publicList.viewResults")}

@@ -1,5 +1,7 @@
 "use client";
 
+import { displayHeatName } from "@/features/heats/heat-display";
+
 import type { TiebreakType, WeightUnit } from "@/features/events/events.types";
 import type { JudgeAssignmentResponse } from "@/features/judges/judges.types";
 import type { AppLocale } from "@/i18n/routing";
@@ -17,7 +19,7 @@ interface JudgeScoreEntryFormProps {
 }
 
 const field =
-  "mt-2 min-h-12 w-full border border-white/20 bg-black px-4 py-3 text-base text-white outline-none focus:border-[#ffd400] focus:ring-2 focus:ring-[#ffd400]/30";
+  "mt-2 min-h-12 w-full border border-white/20 bg-black px-4 py-3 text-base text-white outline-none focus:border-[#29d9ff] focus:ring-2 focus:ring-[#29d9ff]/30";
 
 const initialState: ScoreFormState = {
   error: null,
@@ -47,7 +49,7 @@ export function JudgeScoreEntryForm({
   const [draftSaved, setDraftSaved] = useState(false);
   const [pending, setPending] = useState(false);
   const [state, setState] = useState<ScoreFormState>(initialState);
-  const draftKey = `sivar-judge:${userId}:${assignment.id}:${score?.updatedAt ?? "new"}`;
+  const draftKey = `liftmas-judge:${userId}:${assignment.id}:${score?.updatedAt ?? "new"}`;
 
   function restoreDraft() {
     if (restored.current) return;
@@ -263,7 +265,7 @@ export function JudgeScoreEntryForm({
       {state.success && (
         <p
           role="status"
-          className="mb-4 border border-[#ffd400]/30 p-3 text-sm font-bold text-[#ffd400]"
+          className="mb-4 border border-[#29d9ff]/30 p-3 text-sm font-bold text-[#29d9ff]"
         >
           {state.success}
         </p>
@@ -285,7 +287,7 @@ export function JudgeScoreEntryForm({
             </p>
           )}
 
-          <p className="mt-2 text-xs font-black text-[#ffd400]">
+          <p className="mt-2 text-xs font-black text-[#29d9ff]">
             {score ? t("editScore") : t("enterScore")}
           </p>
         </summary>
@@ -497,13 +499,13 @@ export function JudgeScoreEntryForm({
             <p className="text-xs text-white/55">{workspace("draft")}</p>
           )}
           {review ? (
-            <div className="border border-[#ffd400]/50 bg-[#ffd400]/5 p-4">
-              <h3 className="font-black text-[#ffd400]">
+            <div className="border border-[#29d9ff]/50 bg-[#29d9ff]/5 p-4">
+              <h3 className="font-black text-[#29d9ff]">
                 {workspace("reviewTitle")}
               </h3>
               <p className="mt-3 font-black">{assignment.athleteName}</p>
               <p className="text-sm text-white/65">
-                {assignment.categoryName} · {assignment.heatName} · #
+                {assignment.categoryName} — {displayHeatName(assignment.heatName)} — #
                 {assignment.positionNumber}
               </p>
               <dl className="my-4 space-y-2">
@@ -573,7 +575,7 @@ function SubmitButton({
       type="submit"
       onClick={onConfirm}
       disabled={pending}
-      className="min-h-12 flex-1 bg-[#ffd400] px-5 py-3 text-sm font-black text-black hover:bg-yellow-300 disabled:opacity-50"
+      className="min-h-12 flex-1 bg-[#29d9ff] px-5 py-3 text-sm font-black text-black hover:bg-cyan-200 disabled:opacity-50"
     >
       {pending ? score("saving") : t(confirm ? "confirm" : "review")}
     </button>

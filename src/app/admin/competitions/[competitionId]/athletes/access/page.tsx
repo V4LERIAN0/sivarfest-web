@@ -17,7 +17,7 @@ export default async function AthleteAccessPage({
     <div>
       <Link
         href={`/admin/competitions/${competitionId}/athletes`}
-        className="text-sm text-orange-300"
+        className="text-sm text-cyan-300"
       >
         ← Atletas
       </Link>

@@ -21,41 +21,41 @@ export default async function AdminAthletesPage({
         href="/admin/competitions"
         className="text-sm font-bold text-slate-400 hover:text-white"
       >
-        ← Back to competitions
+        ← Volver a competencias
       </Link>
       <div className="mt-8 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.3em] text-orange-400">
+          <p className="text-sm font-bold uppercase tracking-[0.3em] text-cyan-400">
             {competition.name}
           </p>
-          <h1 className="mt-3 text-4xl font-black">Athletes</h1>
+          <h1 className="mt-3 text-4xl font-black">Atletas</h1>
           <p className="mt-2 text-slate-400">
             Manage registrations, categories, bibs, and athlete details.
           </p>
         </div>
         <Link
           href={`/admin/competitions/${id}/athletes/new`}
-          className="rounded-xl bg-orange-500 px-5 py-3 text-sm font-black text-black hover:bg-orange-400"
+          className="rounded-xl bg-cyan-500 px-5 py-3 text-sm font-black text-black hover:bg-cyan-400"
         >
-          New Athlete
+          Nuevo atleta
         </Link>
       </div>
       <Link
         href={`/admin/competitions/${id}/athletes/access`}
-        className="mt-5 inline-block rounded-lg border border-orange-500/40 px-4 py-3 text-sm font-bold text-orange-300"
+        className="mt-5 inline-block rounded-lg border border-cyan-500/40 px-4 py-3 text-sm font-bold text-cyan-300"
       >
-        Acceso de atletas · Activar y restablecer cuentas →
+        Acceso de atletas — Activar y restablecer cuentas →
       </Link>
       <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-800">
         <table className="w-full min-w-4xl text-left text-sm">
           <thead className="bg-slate-900 text-slate-400">
             <tr>
-              <th className="px-4 py-3">Name</th>
-              <th className="px-4 py-3">Category</th>
+              <th className="px-4 py-3">Nombre</th>
+              <th className="px-4 py-3">División</th>
               <th className="px-4 py-3">Bib</th>
-              <th className="px-4 py-3">Gym</th>
-              <th className="px-4 py-3">Status</th>
-              <th className="px-4 py-3 text-right">Actions</th>
+              <th className="px-4 py-3">Gimnasio</th>
+              <th className="px-4 py-3">Estado</th>
+              <th className="px-4 py-3 text-right">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -78,7 +78,7 @@ export default async function AdminAthletesPage({
                       href={`/admin/competitions/${id}/athletes/${athlete.id}/edit`}
                       className="rounded-lg border border-slate-700 px-3 py-2 text-xs font-bold text-slate-200 hover:bg-slate-900"
                     >
-                      Edit
+                      Editar
                     </Link>
                     {athlete.status !== "WITHDRAWN" && (
                       <form

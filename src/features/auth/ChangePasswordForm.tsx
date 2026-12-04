@@ -1,4 +1,5 @@
 "use client";
+import { basePath } from "@/lib/liftmas";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { apiClient } from "@/lib/api-client";
@@ -33,10 +34,10 @@ export function ChangePasswordForm() {
         },
       );
       await confirmSession(data);
-      window.location.replace(
+      window.location.replace(basePath + (
         data.role === "ADMIN"
           ? "/admin"
-          : `/${locale}/${data.role === "JUDGE" ? "judge" : "athlete"}`,
+          : `/${locale}/${data.role === "JUDGE" ? "judge" : "athlete"}`),
       );
     } catch (error) {
       setError(
@@ -70,7 +71,7 @@ export function ChangePasswordForm() {
             required
             minLength={name === "currentPassword" ? 1 : 12}
             maxLength={72}
-            className="mt-2 min-h-12 w-full border border-white/20 bg-black px-4 py-3 text-base text-white focus:outline-2 focus:outline-[#ffd400]"
+            className="mt-2 min-h-12 w-full border border-white/20 bg-black px-4 py-3 text-base text-white focus:outline-2 focus:outline-[#29d9ff]"
           />
         </label>
       ))}

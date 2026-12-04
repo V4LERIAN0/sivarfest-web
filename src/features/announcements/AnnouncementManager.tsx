@@ -76,7 +76,7 @@ export function AnnouncementManager({
           Destinatarios
           <select name="audience" className={field}>
             <option value="PUBLIC">
-              Público · atletas, jueces y espectadores
+              Público — atletas, jueces y espectadores
             </option>
             <option value="ATHLETES">Solo atletas con sesión iniciada</option>
             <option value="JUDGES">Solo jueces con sesión iniciada</option>
@@ -89,7 +89,7 @@ export function AnnouncementManager({
         </p>
         <button
           disabled={busy}
-          className="rounded bg-orange-500 px-5 py-3 font-black text-black disabled:opacity-50"
+          className="rounded bg-cyan-500 px-5 py-3 font-black text-black disabled:opacity-50"
         >
           {busy ? "Guardando…" : "Publicar aviso"}
         </button>
@@ -102,8 +102,8 @@ export function AnnouncementManager({
       <div className="space-y-3">
         {notices.map((n) => (
           <article key={n.id} className="rounded border border-slate-700 p-5">
-            <p className="text-xs text-orange-300">
-              {n.audience} · {n.published ? "Publicado" : "Oculto"}
+            <p className="text-xs text-cyan-300">
+              {n.audience} — {n.published ? "Publicado" : "Oculto"}
             </p>
             <h2 className="mt-2 text-lg font-black">{n.title}</h2>
             <p className="mt-2 whitespace-pre-line text-sm text-slate-300">

@@ -81,6 +81,7 @@ export async function generateHeatsAction(
           | "OVERALL_STANDINGS") ?? "RANDOM",
       categorySchedules: categoryIds.map((categoryId) => ({
         categoryId,
+        capacity: numeric(formData.get(`capacity-${categoryId}`)),
         firstHeatTime: text(
           formData.get(`category-${categoryId}-firstHeatTime`)
         ),
@@ -97,7 +98,7 @@ export async function generateHeatsAction(
     return { error: errorMessage(error) };
   }
   revalidatePath(path(competitionId, eventId));
-  return { error: null, success: "Category-separated heats generated." };
+  return { error: null, success: "Heats generados por división." };
 }
 
 export async function assignAthleteAction(

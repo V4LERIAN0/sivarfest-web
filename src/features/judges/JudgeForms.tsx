@@ -10,7 +10,7 @@ import {
 import { JudgeAssignmentResponse, JudgeResponse } from "./judges.types";
 
 const field =
-  "mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none ring-orange-500 focus:ring-2";
+  "mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-white outline-none ring-cyan-500 focus:ring-2";
 
 export function CreateJudgeForm({ competitionId }: { competitionId: number }) {
   const [state, action] = useActionState(
@@ -19,21 +19,21 @@ export function CreateJudgeForm({ competitionId }: { competitionId: number }) {
   );
   return (
     <form action={action} className="grid gap-4 md:grid-cols-2">
-      <Field label="Full name">
+      <Field label="Nombre completo">
         <input name="fullName" required maxLength={180} className={field} />
       </Field>
-      <Field label="Email">
+      <Field label="Correo">
         <input name="email" type="email" required maxLength={150} className={field} />
       </Field>
-      <Field label="Temporary password">
+      <Field label="Contraseña temporal">
         <input name="password" type="password" required minLength={8} maxLength={100} className={field} />
       </Field>
       <label className="mt-8 flex items-center gap-3 text-sm font-bold">
-        <input name="active" type="checkbox" defaultChecked className="size-4 accent-orange-500" />
+        <input name="active" type="checkbox" defaultChecked className="size-4 accent-cyan-500" />
         Active
       </label>
       <Feedback state={state} />
-      <div className="md:col-span-2"><Submit label="Create judge" /></div>
+      <div className="md:col-span-2"><Submit label="Crear juez" /></div>
     </form>
   );
 }
@@ -51,21 +51,21 @@ export function EditJudgeForm({
   );
   return (
     <form action={action} className="grid gap-3 md:grid-cols-2">
-      <Field label="Full name">
+      <Field label="Nombre completo">
         <input name="fullName" defaultValue={judge.fullName} required maxLength={180} className={field} />
       </Field>
-      <Field label="Email">
+      <Field label="Correo">
         <input name="email" type="email" defaultValue={judge.email} required maxLength={150} className={field} />
       </Field>
-      <Field label="New password (optional)">
+      <Field label="Nueva contraseña (opcional)">
         <input name="password" type="password" minLength={8} maxLength={100} className={field} />
       </Field>
       <label className="mt-8 flex items-center gap-3 text-sm font-bold">
-        <input name="active" type="checkbox" defaultChecked={judge.active} className="size-4 accent-orange-500" />
+        <input name="active" type="checkbox" defaultChecked={judge.active} className="size-4 accent-cyan-500" />
         Active
       </label>
       <Feedback state={state} />
-      <div className="md:col-span-2"><Submit label="Save judge" /></div>
+      <div className="md:col-span-2"><Submit label="Guardar juez" /></div>
     </form>
   );
 }
@@ -91,7 +91,7 @@ export function JudgeAssignmentForm({
     return (
       <div>
         <p className="font-bold text-slate-200">{assignment.judgeName}</p>
-        {!assignment.judgeActive && <p className="text-xs text-amber-300">Inactive judge</p>}
+        {!assignment.judgeActive && <p className="text-xs text-amber-300">Juez inactivo</p>}
       </div>
     );
   }
@@ -99,12 +99,12 @@ export function JudgeAssignmentForm({
     <form action={action} className="min-w-56">
       <div className="flex gap-2">
         <select name="judgeId" required defaultValue="" className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-white">
-          <option value="">Choose judge</option>
+          <option value="">Seleccionar juez</option>
           {judges.filter((judge) => judge.active).map((judge) => (
             <option key={judge.id} value={judge.id}>{judge.fullName}</option>
           ))}
         </select>
-        <Submit label="Assign" compact />
+        <Submit label="Asignar" compact />
       </div>
       <Feedback state={state} />
     </form>
@@ -123,8 +123,8 @@ function Feedback({ state }: { state: { error: string | null; success?: string }
 function Submit({ label, compact = false }: { label: string; compact?: boolean }) {
   const { pending } = useFormStatus();
   return (
-    <button disabled={pending} className={compact ? "rounded-lg bg-orange-500 px-3 py-1 text-xs font-black text-black disabled:opacity-60" : "rounded-xl bg-orange-500 px-5 py-3 text-sm font-black text-black hover:bg-orange-400 disabled:opacity-60"}>
-      {pending ? "Saving..." : label}
+    <button disabled={pending} className={compact ? "rounded-lg bg-cyan-500 px-3 py-1 text-xs font-black text-black disabled:opacity-60" : "rounded-xl bg-cyan-500 px-5 py-3 text-sm font-black text-black hover:bg-cyan-400 disabled:opacity-60"}>
+      {pending ? "Guardando…" : label}
     </button>
   );
 }

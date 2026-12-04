@@ -35,7 +35,7 @@ export function ExperienceAction({
         type="button"
         onClick={run}
         disabled={pending || refreshing || success}
-        className="min-h-11 border border-[#ffd400]/40 bg-[#ffd400]/10 px-4 py-3 text-sm font-black text-[#ffd400] disabled:opacity-60"
+        className="min-h-11 border border-[#29d9ff]/40 bg-[#29d9ff]/10 px-4 py-3 text-sm font-black text-[#29d9ff] disabled:opacity-60"
       >
         {pending || refreshing
           ? t("saving")

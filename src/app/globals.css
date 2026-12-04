@@ -2,14 +2,22 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("./fonts/barlow-condensed-800.woff2") format("woff2");
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+  --font-heading: "Barlow Condensed", Impact, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -135,20 +143,20 @@ body {
 }
 
 ::selection {
-  background: #ffd400;
+  background: #29d9ff;
   color: #050505;
 }
 
 .sivar-public {
   background:
-    radial-gradient(circle at 12% 22%, rgb(255 90 0 / 8%), transparent 28rem),
-    radial-gradient(circle at 88% 72%, rgb(255 212 0 / 6%), transparent 34rem),
+    radial-gradient(circle at 12% 22%, rgb(22 108 234 / 8%), transparent 28rem),
+    radial-gradient(circle at 88% 72%, rgb(41 217 255 / 6%), transparent 34rem),
     #050505;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .sivar-display {
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Narrow", sans-serif;
+  font-family: "Barlow Condensed", Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Narrow", sans-serif;
   font-stretch: condensed;
   font-weight: 800;
   letter-spacing: -0.012em;
@@ -170,14 +178,6 @@ body {
   transform: rotate(180deg);
 }
 
-.sivar-kicker {
-  color: #ffd400;
-  font-size: 0.75rem;
-  font-weight: 900;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
 .sivar-grid {
   background-image:
     linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),
@@ -190,10 +190,10 @@ body {
   background:
     repeating-linear-gradient(
       135deg,
-      #ffd400 0,
-      #ffd400 1.6rem,
-      #f6bb00 1.6rem,
-      #f6bb00 3.2rem
+      #29d9ff 0,
+      #29d9ff 1.6rem,
+      #1593db 1.6rem,
+      #1593db 3.2rem
     );
   box-shadow: inset 0 1px rgb(255 255 255 / 25%);
 }
@@ -203,8 +203,8 @@ body {
 }
 
 .sivar-primary-button {
-  background: #ffd400;
-  box-shadow: 0.35rem 0.35rem 0 #ff5a00;
+  background: #29d9ff;
+  box-shadow: 0.35rem 0.35rem 0 #166cea;
   color: #050505;
   transition:
     box-shadow 160ms ease,
@@ -213,15 +213,15 @@ body {
 }
 
 .sivar-primary-button:hover {
-  background: #ffe45c;
-  box-shadow: 0.2rem 0.2rem 0 #ff5a00;
+  background: #9ceeff;
+  box-shadow: 0.2rem 0.2rem 0 #166cea;
   transform: translate(0.15rem, 0.15rem);
 }
 
 .sivar-primary-button:focus-visible,
 .sivar-public a:focus-visible,
 .sivar-public button:focus-visible {
-  outline: 2px solid #ffd400;
+  outline: 2px solid #29d9ff;
   outline-offset: 4px;
 }
 
@@ -244,7 +244,7 @@ body {
   bottom: -1.5rem;
   width: 4rem;
   height: 4rem;
-  border: 0.7rem solid rgb(255 212 0 / 12%);
+  border: 0.7rem solid rgb(41 217 255 / 12%);
   content: "";
   transform: rotate(45deg);
 }
@@ -259,7 +259,7 @@ body {
 }
 
 .sivar-event-card:hover {
-  border-color: rgb(255 212 0 / 40%);
+  border-color: rgb(41 217 255 / 40%);
   background: rgb(255 255 255 / 4%);
   transform: translateY(-0.2rem);
 }

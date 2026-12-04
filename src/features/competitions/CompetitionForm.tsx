@@ -42,8 +42,8 @@ export function CompetitionForm({
             name="name"
             defaultValue={competition?.name ?? ""}
             required
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
-            placeholder="SIVARFEST 2026"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
+            placeholder="Liftmas 2026"
           />
         </div>
 
@@ -52,8 +52,8 @@ export function CompetitionForm({
           <input
             name="slug"
             defaultValue={competition?.slug ?? ""}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
-            placeholder="sivarfest-2026"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
+            placeholder="liftmas-2026"
           />
         </div>
       </div>
@@ -66,8 +66,8 @@ export function CompetitionForm({
           name="shortDescription"
           defaultValue={competition?.shortDescription ?? ""}
           rows={3}
-          className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
-          placeholder="Official CrossFit competition portal for SIVARFEST."
+          className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
+          placeholder="Official CrossFit competition portal for Liftmas."
         />
       </div>
 
@@ -79,7 +79,7 @@ export function CompetitionForm({
           name="fullDescription"
           defaultValue={competition?.fullDescription ?? ""}
           rows={5}
-          className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+          className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
         />
       </div>
 
@@ -91,7 +91,7 @@ export function CompetitionForm({
           <input
             name="locationName"
             defaultValue={competition?.locationName ?? ""}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
             placeholder="Santa Ana, El Salvador"
           />
         </div>
@@ -101,7 +101,7 @@ export function CompetitionForm({
           <input
             name="address"
             defaultValue={competition?.address ?? ""}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
             placeholder="Event address"
           />
         </div>
@@ -114,7 +114,7 @@ export function CompetitionForm({
             name="eventDate"
             type="date"
             defaultValue={competition?.eventDate ?? ""}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
           />
         </div>
 
@@ -124,7 +124,7 @@ export function CompetitionForm({
             name="startTime"
             type="time"
             defaultValue={competition?.startTime?.slice(0, 5) ?? ""}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
           />
         </div>
 
@@ -134,7 +134,7 @@ export function CompetitionForm({
             name="endTime"
             type="time"
             defaultValue={competition?.endTime?.slice(0, 5) ?? ""}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
           />
         </div>
       </div>
@@ -147,7 +147,7 @@ export function CompetitionForm({
           <select
             name="registrationStatus"
             defaultValue={competition?.registrationStatus ?? "CLOSED"}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
           >
             {registrationStatuses.map((status) => (
               <option key={status} value={status}>
@@ -162,7 +162,7 @@ export function CompetitionForm({
           <select
             name="visibilityStatus"
             defaultValue={competition?.visibilityStatus ?? "PRIVATE"}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
           >
             {visibilityStatuses.map((status) => (
               <option key={status} value={status}>
@@ -177,7 +177,7 @@ export function CompetitionForm({
           <select
             name="status"
             defaultValue={competition?.status ?? "DRAFT"}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
           >
             {competitionStatuses.map((status) => (
               <option key={status} value={status}>
@@ -196,7 +196,7 @@ export function CompetitionForm({
           <input
             name="logoImageUrl"
             defaultValue={competition?.logoImageUrl ?? ""}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
           />
         </div>
 
@@ -207,7 +207,7 @@ export function CompetitionForm({
           <input
             name="bannerImageUrl"
             defaultValue={competition?.bannerImageUrl ?? ""}
-            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+            className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
           />
         </div>
       </div>
@@ -221,13 +221,13 @@ export function CompetitionForm({
           type="number"
           min={0}
           defaultValue={competition?.checkInOpenMinutesBeforeHeat ?? 10}
-          className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2"
+          className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2"
         />
       </div>
 
       <button
         type="submit"
-        className="rounded-xl bg-orange-500 px-5 py-3 text-sm font-black text-black hover:bg-orange-400"
+        className="rounded-xl bg-cyan-500 px-5 py-3 text-sm font-black text-black hover:bg-cyan-400"
       >
         {submitLabel}
       </button>

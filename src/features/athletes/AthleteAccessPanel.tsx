@@ -20,7 +20,7 @@ export function AthleteAccessPanel({
   const [rows, setRows] = useState(initial);
   const [selected, setSelected] = useState<number[]>([]);
   const [password, setPassword] = useState("");
-  const [nameBased, setNameBased] = useState(true);
+  const [nameBased, setNameBased] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -128,7 +128,7 @@ export function AthleteAccessPanel({
     );
     const a = document.createElement("a");
     a.href = url;
-    a.download = "sivarfest-usuarios.csv";
+    a.download = "liftmas-usuarios.csv";
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -261,7 +261,7 @@ export function AthleteAccessPanel({
                         type="button"
                         disabled={busy}
                         onClick={() => reset(row)}
-                        className="rounded border border-orange-400/40 px-3 py-2 text-xs text-orange-200"
+                        className="rounded border border-cyan-400/40 px-3 py-2 text-xs text-cyan-200"
                       >
                         Restablecer acceso
                       </button>
@@ -284,7 +284,7 @@ export function AthleteAccessPanel({
         </label>
         <button
           disabled={busy || !reviewed || !selected.length}
-          className="rounded bg-orange-500 px-5 py-3 text-sm font-black text-black disabled:opacity-40"
+          className="rounded bg-cyan-500 px-5 py-3 text-sm font-black text-black disabled:opacity-40"
         >
           {busy ? "Guardando…" : "Activar cuentas seleccionadas"}
         </button>

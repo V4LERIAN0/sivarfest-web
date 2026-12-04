@@ -1,6 +1,8 @@
 // Isolated authentication fixture. Never use real accounts or production data.
 import { createServer } from "node:http";
 
+const competition = { id: 1, name: "Liftmas", slug: "liftmas-2026", status: "PUBLISHED",
+  eventDate: "2026-12-05", startTime: "08:00:00", locationName: "WodNSivar" };
 const users = {
   judge: { id: 1, role: "JUDGE" },
   athlete: { id: 2, role: "ATHLETE" },
@@ -60,12 +62,18 @@ createServer(async (req, res) => {
     if (!user) return reply(403, {});
     return reply(200, {
       profile: { id: 2, fullName: "Test Athlete", username: "athlete", categoryName: "RX", profilePhotoUrl: null },
-      heats: [], standings: null, competitionSlug: "sivarfest-2026",
+      heats: [], standings: null, competitionSlug: "liftmas-2026",
       competitionName: "Test competition", timezone: "America/El_Salvador",
     });
   }
+  if (path === "/api/admin/competitions/1") return reply(200, competition);
+  if (path === "/api/admin/competitions/1/events") return reply(200, [
+    { id: 11, eventCode: "1", name: "Levantamiento máximo", scoreType: "MAX_WEIGHT", weightUnit: "KILOGRAMS", timeCapSeconds: 480, publicVisible: true },
+    { id: 22, eventCode: "2", name: "AMRAP de barra y burpees", scoreType: "AMRAP_REPS", timeCapSeconds: 480, publicVisible: true },
+  ]);
+  if (path.endsWith("/announcements")) return reply(200, []);
   if (path.startsWith("/api/public/competitions/") && !path.endsWith("/events") && !path.endsWith("/athletes") && !path.endsWith("/categories")) {
-    return reply(200, { id: 1, name: "Test competition", slug: "sivarfest-2026", status: "PUBLISHED" });
+    return reply(200, competition);
   }
   if (path.startsWith("/api/")) return reply(200, []);
   return reply(404, {});

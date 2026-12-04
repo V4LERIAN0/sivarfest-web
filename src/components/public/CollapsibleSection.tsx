@@ -62,11 +62,11 @@ export function CollapsibleSection({
       className={`sivar-disclosure scroll-mt-36 border border-white/12 bg-[#0b0b0b] ${className}`}
     >
       <summary
-        className={`flex min-h-14 cursor-pointer list-none items-center gap-4 bg-white/[0.025] px-5 py-4 transition hover:bg-white/[0.055] focus-visible:outline-2 focus-visible:outline-[#ffd400] sm:px-6 ${summaryClassName}`}
+        className={`flex min-h-14 cursor-pointer list-none items-center gap-4 bg-white/[0.025] px-5 py-4 transition hover:bg-white/[0.055] focus-visible:outline-2 focus-visible:outline-[#29d9ff] sm:px-6 ${summaryClassName}`}
       >
         <div className="min-w-0 flex-1">{title}</div>
         <ChevronDown
-          className="sivar-disclosure-chevron h-5 w-5 shrink-0 text-[#ffd400] transition-transform"
+          className="sivar-disclosure-chevron h-5 w-5 shrink-0 text-[#29d9ff] transition-transform"
           aria-hidden="true"
         />
       </summary>

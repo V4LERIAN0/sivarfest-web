@@ -1,6 +1,6 @@
 {
   "Common": {
-    "appName": "SIVARFEST",
+    "appName": "Liftmas",
     "loading": "Cargando...",
     "notAvailable": "No disponible"
   },
@@ -12,10 +12,10 @@
     "login": "Ingresar",
     "admin": "Administración",
     "publicSite": "Sitio público",
-    "home": "Inicio de SIVARFEST",
+    "home": "Inicio de Liftmas",
     "primary": "Navegación principal",
     "mobilePrimary": "Navegación móvil",
-    "instagram": "SIVARFEST en Instagram",
+    "instagram": "Liftmas en Instagram",
     "language": {
       "label": "Idioma",
       "english": "Inglés",
@@ -36,39 +36,14 @@
     "serviceUnavailable": "No pudimos conectarnos al servicio de inicio de sesión. Revisa tu conexión e intenta de nuevo en un momento.",
     "signOut": "Cerrar sesión",
     "signingOut": "Cerrando sesión...",
-    "portalAccess": "Acceso SIVARFEST",
     "description": "Ingresa con tus credenciales de atleta, juez u organización.",
-    "welcomeTitle": "Tu competencia empieza aquí.",
-    "welcomeDescription": "Atletas, jueces y organización: toda la información que necesitas para el día de SIVARFEST, en un solo lugar."
+    "welcomeTitle": "Accede al portal de Liftmas",
+    "welcomeDescription": "Acá podrás consultar toda la información que necesitas para el día de Liftmas desde un solo lugar."
   },
   "Competitions": {
     "publicHome": {
-      "registration": {
-        "CLOSED": "Inscripciones cerradas",
-        "OPEN": "Inscripciones abiertas",
-        "WAITLIST": "Lista de espera abierta",
-        "FULL": "Cupos completos"
-      },
-      "fifthEdition": "Quinta edición",
-      "followInstagram": "Seguir en Instagram",
-      "viewLeaderboard": "Ver tabla de posiciones",
-      "date": "Fecha",
-      "location": "Ubicación",
-      "countdownLabel": "Faltan",
-      "countdown": "{days, plural, one {# día} other {# días}}",
-      "eventDay": "Día de competencia",
-      "eventFinished": "Evento finalizado",
       "categories": "Categorías",
-      "divisionNames": "SC / RX",
       "athletes": "Atletas",
-      "tba": "Por confirmar",
-      "ticker": "SIVARFEST 5.0 · 19 DE SEPTIEMBRE DE 2026 · SAN SALVADOR",
-      "overviewEyebrow": "La competencia",
-      "overviewTitle": "El Centro Histórico se convierte en arena.",
-      "directoryEyebrow": "Roster oficial",
-      "directoryTitle": "Encuentra tu nombre. Toma tu lugar.",
-      "directoryDescription": "Categorías SC y RX. Conoce a los atletas que tomarán el floor de SIVARFEST este 19 de septiembre.",
-      "viewFullRoster": "Ver roster completo",
       "emptyRosterTitle": "El roster viene pronto",
       "emptyRosterDescription": "Estamos preparando la alineación de SC y RX.",
       "athleteCount": "{count, plural, one {# atleta} other {# atletas}}",
@@ -82,38 +57,14 @@
         "OTHER": "Otros"
       },
       "categoryRosterPending": "Roster pendiente para esta división.",
-      "profilePhoto": "Foto de perfil de {name}",
-      "independentAthlete": "Atleta independiente",
-      "eventsEyebrow": "Pruebas de competencia",
-      "viewEvents": "Explorar todos los eventos",
-      "officialEvents": "Eventos oficiales",
-      "event": "Evento {eventCode}",
-      "viewEventDetails": "Ver detalles",
-      "viewEventResults": "Ver resultados",
-      "emptyEventsTitle": "El próximo reto está por llegar",
-      "emptyEventsDescription": "Mantente listo. La próxima prueba de SIVARFEST se revelará muy pronto.",
-      "instagramEyebrow": "Sigue la acción",
-      "instagramTitle": "Descubre primero lo que viene en Instagram.",
-      "instagramDescription": "WODs, horarios, atletas y cada actualización rumbo al 19 de septiembre.",
-      "instagramCta": "Seguir a @sivarfest5.0",
-      "venueEyebrow": "La sede",
-      "venueTitle": "Diseñado para un floor inolvidable.",
-      "venueDescription": "SIVARFEST llega al Centro Histórico de San Salvador este 19 de septiembre.",
-      "venueImageAlt": "Vista previa del área de competencia de SIVARFEST en el Centro Histórico de San Salvador",
-      "floorPreview": "Vista previa del área de competencia",
-      "sponsorsEyebrow": "Aliados SIVARFEST",
-      "sponsorsTitle": "Los aliados de SIVARFEST.",
-      "sponsorsDescription": "Conoce a las marcas que se suman a SIVARFEST 2026.",
-      "sponsorInstagram": "Visitar el Instagram de {name}",
-      "footerLine": "19 de septiembre · Centro Histórico de San Salvador",
-      "footerEdition": "Quinta edición"
+      "profilePhoto": "Foto de perfil de {name}"
     }
   },
   "Athletes": {
     "publicList": {
       "eyebrow": "Competidores",
       "title": "Roster oficial",
-      "description": "Conoce a los atletas de SC y RX que tomarán el floor de SIVARFEST.",
+      "description": "Conoce a los atletas de SC y RX que tomarán el floor de Liftmas.",
       "total": "{count, plural, one {# atleta confirmado} other {# atletas confirmados}}",
       "countryTba": "País por confirmar",
       "independentAthlete": "Atleta independiente",
@@ -156,7 +107,7 @@
       "liveLeaderboard": "Ver leaderboard en vivo",
       "resultsNotReleased": "Resultados aún no publicados",
       "emptyTitle": "No hay eventos disponibles",
-      "emptyDescription": "Las próximas pruebas de SIVARFEST se revelarán muy pronto."
+      "emptyDescription": "Las próximas pruebas de Liftmas se revelarán muy pronto."
     }
   },
   "Heats": {
@@ -170,6 +121,8 @@
       "CANCELLED": "Cancelada"
     },
     "publicSchedule": {
+      "reference": "Salidas de referencia — hora de El Salvador",
+      "lunch": "El heat 4 de Scaled hombres y el almuerzo figuran a las 12:30 p. m. La organización confirmará ese horario.",
       "eyebrow": "Día de competencia",
       "title": "Horario de heats",
       "description": "Encuentra tu evento, horario de heat y carril o estación asignada.",
@@ -222,7 +175,7 @@
       "notEligible": "No clasificado",
       "unscored": "Sin puntuar",
       "tiedAbbreviation": "E",
-      "placementPoints": "{rank, number}.º lugar · {points, plural, one {# pto.} other {# ptos.}}",
+      "placementPoints": "{rank, number}.º lugar — {points, plural, one {# pto.} other {# ptos.}}",
       "scoredEvents": "{scored, number}/{total, number} con puntaje",
       "noAthletes": "No hay atletas disponibles en esta división.",
       "noDivisions": "No hay divisiones disponibles en la tabla de posiciones."
@@ -235,7 +188,7 @@
       "updated": "Actualizado {date}",
       "notYetUpdated": "Aún no se ha actualizado",
       "rankedCount": "{count, plural, one {# atleta clasificado} other {# atletas clasificados}}",
-      "otherEvents": "Leaderboards por evento",
+      "otherEvents": "Clasificaciones por WOD",
       "currentEvent": "Actual",
       "resultsEyebrow": "Resultados oficiales",
       "resultsTitle": "Posiciones por división",
@@ -248,7 +201,9 @@
       "tiedAbbreviation": "E",
       "noAthletes": "No hay atletas disponibles en esta división.",
       "noDivisions": "Aún no hay divisiones disponibles en la tabla de posiciones."
-    }
+    },
+    "partial": "Resultados parciales. Los puestos pueden cambiar al publicarse otros heats.",
+    "shared": "Los empates definitivos con idénticos puestos quedan pendientes de resolución por la organización."
   },
   "Scoring": {
     "status": {
@@ -323,7 +278,7 @@
   "Validation": {},
   "Errors": {},
   "AthleteArea": {
-    "eyebrow": "MI SIVARFEST",
+    "eyebrow": "MI Liftmas",
     "title": "Tu competencia, de cerca.",
     "dashboard": "Mi competencia",
     "profile": "Mi perfil",
@@ -353,7 +308,7 @@
     "showMetrics": "Mostrar mi estatura y peso en el perfil público",
     "publicHint": "Tu nombre y categoría forman parte del roster oficial. Los datos opcionales que completes aquí, salvo estatura y peso, aparecerán en tu perfil público.",
     "photo": "Foto de perfil",
-    "photoHint": "JPG o PNG · Hasta 5 MB y 20 megapíxeles.",
+    "photoHint": "JPG o PNG (hasta 5 MB y 20 megapíxeles).",
     "upload": "Subir foto",
     "removePhoto": "Quitar foto",
     "save": "Guardar perfil",
@@ -363,7 +318,7 @@
     "checkInSaved": "Asistencia confirmada.",
     "refresh": "Actualizar",
     "contact": "Para corregir tu nombre o categoría, contacta a la organización.",
-    "emptyProfile": "En el roster oficial de SIVARFEST.",
+    "emptyProfile": "En el roster oficial de Liftmas.",
     "checkInStatus": {
       "NOT_OPEN": "Aún no abre",
       "OPEN": "Check-in abierto",

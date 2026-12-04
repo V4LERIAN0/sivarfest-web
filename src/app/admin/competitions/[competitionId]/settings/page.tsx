@@ -28,10 +28,10 @@ export default async function CompetitionSettingsPage({
         href="/admin/competitions"
         className="text-sm font-bold text-slate-400 hover:text-white"
       >
-        ← Back to competitions
+        ← Volver a competencias
       </Link>
 
-      <p className="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-orange-400">
+      <p className="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-cyan-400">
         Admin
       </p>
 
@@ -45,7 +45,7 @@ export default async function CompetitionSettingsPage({
         <CompetitionForm
           competition={competition}
           action={updateAction}
-          submitLabel="Save Changes"
+          submitLabel="Guardar cambios"
         />
       </div>
     </div>

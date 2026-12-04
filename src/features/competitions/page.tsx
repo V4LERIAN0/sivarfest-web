@@ -9,7 +9,7 @@ export default async function AdminCompetitionsPage() {
     <div>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.3em] text-orange-400">
+          <p className="text-sm font-bold uppercase tracking-[0.3em] text-cyan-400">
             Admin
           </p>
 
@@ -18,7 +18,7 @@ export default async function AdminCompetitionsPage() {
 
         <Link
           href="/admin/competitions/new"
-          className="rounded-xl bg-orange-500 px-5 py-3 text-sm font-black text-black hover:bg-orange-400"
+          className="rounded-xl bg-cyan-500 px-5 py-3 text-sm font-black text-black hover:bg-cyan-400"
         >
           New Competition
         </Link>

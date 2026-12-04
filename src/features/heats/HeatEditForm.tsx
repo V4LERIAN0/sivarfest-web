@@ -1,12 +1,14 @@
 "use client";
 
+import { displayHeatName } from "@/features/heats/heat-display";
+
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { updateHeatAction } from "./heat.actions";
 import { HeatResponse } from "./heats.types";
 
 const field =
-  "mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-orange-500 focus:ring-2";
+  "mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none ring-cyan-500 focus:ring-2";
 const localDateTime = (value: string | null) => value?.slice(0, 16) ?? "";
 
 export function HeatEditForm({
@@ -23,12 +25,15 @@ export function HeatEditForm({
     { error: null }
   );
   return (
-    <form action={action} className="space-y-6">
+    <form action={(formData) => {
+      if (formData.get("name") === displayHeatName(heat.name)) formData.set("name", heat.name);
+      action(formData);
+    }} className="space-y-6">
       <div className="grid gap-5 md:grid-cols-2">
-        <Field label="Name">
-          <input name="name" defaultValue={heat.name} required className={field} />
+        <Field label="Nombre">
+          <input name="name" defaultValue={displayHeatName(heat.name)} required className={field} />
         </Field>
-        <Field label="Heat number">
+        <Field label="Número de heat">
           <input
             name="heatNumber"
             type="number"
@@ -38,7 +43,7 @@ export function HeatEditForm({
             className={field}
           />
         </Field>
-        <Field label="Scheduled time">
+        <Field label="Hora programada">
           <input
             name="scheduledTime"
             type="datetime-local"
@@ -46,7 +51,7 @@ export function HeatEditForm({
             className={field}
           />
         </Field>
-        <Field label="Capacity">
+        <Field label="Cupos">
           <input
             name="capacity"
             type="number"
@@ -56,7 +61,7 @@ export function HeatEditForm({
             className={field}
           />
         </Field>
-        <Field label="Status">
+        <Field label="Estado">
           <select name="status" defaultValue={heat.status} className={field}>
             <option>SCHEDULED</option>
             <option>CHECK_IN_OPEN</option>
@@ -66,7 +71,7 @@ export function HeatEditForm({
             <option>DELAYED</option>
           </select>
         </Field>
-        <Field label="Display order">
+        <Field label="Orden">
           <input
             name="displayOrder"
             type="number"
@@ -76,7 +81,7 @@ export function HeatEditForm({
             className={field}
           />
         </Field>
-        <Field label="Actual start">
+        <Field label="Inicio real">
           <input
             name="actualStartTime"
             type="datetime-local"
@@ -84,7 +89,7 @@ export function HeatEditForm({
             className={field}
           />
         </Field>
-        <Field label="Actual end">
+        <Field label="Fin real">
           <input
             name="actualEndTime"
             type="datetime-local"
@@ -93,7 +98,7 @@ export function HeatEditForm({
           />
         </Field>
       </div>
-      <Field label="Notes">
+      <Field label="Notas">
         <textarea
           name="notes"
           defaultValue={heat.notes ?? ""}
@@ -105,11 +110,11 @@ export function HeatEditForm({
         <Check
           name="publicVisible"
           defaultChecked={heat.publicVisible}
-          label="Show publicly"
+          label="Visible al público"
         />
         <Check
           name="allowCapacityOverride"
-          label="Allow capacity override for this update"
+          label="Permitir superar los cupos con este cambio"
         />
       </div>
       {state.error && (
@@ -145,7 +150,7 @@ function Check({
 >) {
   return (
     <label className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-sm font-bold">
-      <input {...props} type="checkbox" className="size-4 accent-orange-500" />
+      <input {...props} type="checkbox" className="size-4 accent-cyan-500" />
       {label}
     </label>
   );
@@ -155,9 +160,9 @@ function Submit() {
   return (
     <button
       disabled={pending}
-      className="rounded-xl bg-orange-500 px-5 py-3 text-sm font-black text-black hover:bg-orange-400 disabled:opacity-50"
+      className="rounded-xl bg-cyan-500 px-5 py-3 text-sm font-black text-black hover:bg-cyan-400 disabled:opacity-50"
     >
-      {pending ? "Saving..." : "Save heat"}
+      {pending ? "Guardando…" : "Guardar heat"}
     </button>
   );
 }

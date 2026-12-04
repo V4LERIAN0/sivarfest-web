@@ -1,4 +1,5 @@
 "use client";
+import { basePath } from "@/lib/liftmas";
 
 import { useTranslations, useLocale } from "next-intl";
 import { isAxiosError } from "axios";
@@ -51,7 +52,7 @@ export function LoginForm({
             ? athleteDestination
             : judgeDestination;
       // Start a new document so stale unauthenticated router state cannot win.
-      window.location.replace(destination);
+      window.location.replace(basePath + destination);
     } catch (error) {
       setError(
         t(
@@ -87,7 +88,7 @@ export function LoginForm({
           disabled={!hydrated}
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="mt-2 min-h-12 w-full border border-white/15 bg-black/55 px-4 py-3 text-white outline-none transition placeholder:text-white/25 focus:border-[#ffd400]/70 focus:ring-2 focus:ring-[#ffd400]/20"
+          className="mt-2 min-h-12 w-full border border-white/15 bg-black/55 px-4 py-3 text-white outline-none transition placeholder:text-white/25 focus:border-[#29d9ff]/70 focus:ring-2 focus:ring-[#29d9ff]/20"
           placeholder={t("emailPlaceholder")}
           required
         />
@@ -108,7 +109,7 @@ export function LoginForm({
           disabled={!hydrated}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="mt-2 min-h-12 w-full border border-white/15 bg-black/55 px-4 py-3 text-white outline-none transition placeholder:text-white/25 focus:border-[#ffd400]/70 focus:ring-2 focus:ring-[#ffd400]/20"
+          className="mt-2 min-h-12 w-full border border-white/15 bg-black/55 px-4 py-3 text-white outline-none transition placeholder:text-white/25 focus:border-[#29d9ff]/70 focus:ring-2 focus:ring-[#29d9ff]/20"
           placeholder={t("passwordPlaceholder")}
           required
         />

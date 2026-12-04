@@ -43,13 +43,13 @@ export function ScoreAuditHistory({
       }}
     >
       <summary className="cursor-pointer list-none text-xs font-bold text-slate-400 hover:text-white">
-        View audit history
+        Ver historial de cambios
       </summary>
 
       <div className="mt-3 rounded-xl border border-slate-700 bg-slate-950 p-3">
         {pending && (
           <p className="text-xs text-slate-400">
-            Loading history...
+            Cargando historial…
           </p>
         )}
 
@@ -63,7 +63,7 @@ export function ScoreAuditHistory({
           !audit.error &&
           entries.length === 0 && (
             <p className="text-xs text-slate-400">
-              No audit entries were recorded.
+              Aún no hay cambios registrados.
             </p>
           )}
 
@@ -101,12 +101,12 @@ export function ScoreAuditHistory({
 
                 {entry.reason && (
                   <p className="mt-1 text-xs text-amber-200">
-                    Reason: {entry.reason}
+                    Motivo: {entry.reason}
                   </p>
                 )}
 
                 <p className="mt-1 text-[0.65rem] uppercase tracking-wide text-slate-500">
-                  {entry.actorRole} user #{entry.actorUserId}
+                  {entry.actorRole} — usuario #{entry.actorUserId}
                 </p>
               </li>
             ))}
@@ -118,10 +118,8 @@ export function ScoreAuditHistory({
 }
 
 function actionLabel(action: ScoreAuditAction) {
-  return (
-    action.charAt(0) +
-    action.slice(1).toLowerCase()
-  );
+  return {CREATED:"Creación", UPDATED:"Corrección", VALIDATED:"Validación", REJECTED:"Rechazo",
+    PUBLISHED:"Publicación", LOCKED:"Bloqueo", UNLOCKED:"Desbloqueo", REOPENED:"Reapertura"}[action];
 }
 
 function statusTransition(
@@ -130,7 +128,7 @@ function statusTransition(
 ) {
   return previousStatus
     ? `${previousStatus} → ${newStatus}`
-    : `Created as ${newStatus}`;
+    : `Creado como ${newStatus}`;
 }
 
 function snapshotSummary(
@@ -138,7 +136,7 @@ function snapshotSummary(
   score: ScoreResponse
 ) {
   const values = parseSnapshot(rawSnapshot);
-  let primary = "No score";
+  let primary = "Sin marca";
 
   switch (score.scoreType) {
     case "FOR_TIME":
@@ -160,13 +158,13 @@ function snapshotSummary(
     case "EMOM_REPS":
       primary = hasValue(values.reps)
         ? `${values.reps} reps`
-        : "No score";
+        : "Sin marca";
       break;
 
     case "ROUNDS_COMPLETED":
       primary = hasValue(values.reps)
-        ? `${values.reps} rounds`
-        : "No score";
+        ? `${values.reps} rondas`
+        : "Sin marca";
       break;
 
     case "MAX_WEIGHT":
@@ -176,19 +174,19 @@ function snapshotSummary(
               ? "kg"
               : "lb"
           }`
-        : "No score";
+        : "Sin marca";
       break;
 
     case "POINTS":
       primary = hasValue(values.points)
         ? `${values.points} pts`
-        : "No score";
+        : "Sin marca";
       break;
 
     case "CUSTOM":
       primary = hasValue(values.custom)
         ? values.custom
-        : "No score";
+        : "Sin marca";
       break;
   }
 
@@ -201,7 +199,7 @@ function snapshotSummary(
       ? formatSeconds(Number(values.tiebreak))
       : values.tiebreak;
 
-  return `${primary} · Tiebreak: ${tiebreak}`;
+  return `${primary}, desempate: ${tiebreak}`;
 }
 
 function parseSnapshot(rawSnapshot: string) {
@@ -254,7 +252,8 @@ function formatSeconds(totalSeconds: number) {
 }
 
 function formatDateTime(value: string) {
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("es-SV", {
+    timeZone: "America/El_Salvador",
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(value));

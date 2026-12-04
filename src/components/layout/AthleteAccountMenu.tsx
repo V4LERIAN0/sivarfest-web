@@ -45,7 +45,7 @@ export function AthleteAccountMenu() {
         }
       }}
     >
-      <summary className="flex h-10 cursor-pointer list-none items-center gap-2 border border-[#ffd400]/35 px-3 text-sm font-bold text-[#ffd400] focus-visible:outline-2 focus-visible:outline-[#ffd400]">
+      <summary className="flex h-10 cursor-pointer list-none items-center gap-2 border border-[#29d9ff]/35 px-3 text-sm font-bold text-[#29d9ff] focus-visible:outline-2 focus-visible:outline-[#29d9ff]">
         <Menu className="h-4 w-4" aria-hidden="true" />
         {t("accountMenu")}
       </summary>
@@ -58,7 +58,7 @@ export function AthleteAccountMenu() {
             key={item.href}
             href={item.href}
             aria-current={pathname === item.href ? "page" : undefined}
-            className={`block px-3 py-3 text-sm font-bold transition hover:bg-white/5 ${pathname === item.href ? "bg-[#ffd400]/10 text-[#ffd400]" : "text-white/70"}`}
+            className={`block px-3 py-3 text-sm font-bold transition hover:bg-white/5 ${pathname === item.href ? "bg-[#29d9ff]/10 text-[#29d9ff]" : "text-white/70"}`}
           >
             {item.label}
           </Link>
