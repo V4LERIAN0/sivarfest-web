@@ -1,5 +1,7 @@
 "use client";
 
+import { displayHeatName } from "@/features/heats/heat-display";
+
 import type { TiebreakType, WeightUnit } from "@/features/events/events.types";
 import type { JudgeAssignmentResponse } from "@/features/judges/judges.types";
 import type { AppLocale } from "@/i18n/routing";
@@ -503,7 +505,7 @@ export function JudgeScoreEntryForm({
               </h3>
               <p className="mt-3 font-black">{assignment.athleteName}</p>
               <p className="text-sm text-white/65">
-                {assignment.categoryName} · {assignment.heatName} · #
+                {assignment.categoryName} — {displayHeatName(assignment.heatName)} — #
                 {assignment.positionNumber}
               </p>
               <dl className="my-4 space-y-2">

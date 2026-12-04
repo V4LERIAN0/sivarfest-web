@@ -3,7 +3,6 @@ import { LiveStandings } from "@/features/leaderboards/LiveStandings";
 import { CollapsibleSection } from "@/components/public/CollapsibleSection";
 import { notFound } from "next/navigation";
 import {
-  Activity,
   ArrowLeft,
   ArrowRight,
   Dumbbell,
@@ -113,7 +112,7 @@ function rankClassName(rank: number | null) {
 function athleteDetails(row: EventLeaderboardRow) {
   return [row.bibNumber ? `#${row.bibNumber}` : null, row.country, row.gymName]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
 }
 
 export default async function PublicEventLeaderboardPage({
@@ -195,18 +194,12 @@ export default async function PublicEventLeaderboardPage({
 
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="sivar-kicker flex items-center gap-2">
-                <Activity className="h-4 w-4" aria-hidden="true" />
-                {t("event.eyebrow", {
-                  eventCode: leaderboard.eventCode,
-                })}
-              </p>
               <h1 className="sivar-display sivar-section-title mt-4 max-w-4xl text-5xl text-[#f2f0eb] sm:text-6xl lg:text-7xl">
-                {leaderboard.eventName}
+                WOD {leaderboard.eventCode}: {leaderboard.eventName}
               </h1>
               <p className="mt-5 text-sm font-bold text-white/55 sm:text-base">
                 {eventT(scoreTypeMessageKeys[leaderboard.scoreType])}
-                <span className="mx-2 text-[#29d9ff]">·</span>
+                <span className="mx-2 text-[#29d9ff]">—</span>
                 {eventT(
                   rankingDirectionMessageKeys[leaderboard.rankingDirection],
                 )}
@@ -289,7 +282,6 @@ export default async function PublicEventLeaderboardPage({
       <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="border-b border-white/12 pb-5">
-            <p className="sivar-kicker">{t("event.resultsEyebrow")}</p>
             <h2 className="sivar-display mt-3 text-4xl text-[#f2f0eb] sm:text-5xl">
               {t("event.resultsTitle")}
             </h2>
@@ -312,7 +304,7 @@ export default async function PublicEventLeaderboardPage({
                         category.divisionLabel,
                       ]
                         .filter(Boolean)
-                        .join(" · ")}
+                        .join(", ")}
                     </p>
                   </div>
                 }

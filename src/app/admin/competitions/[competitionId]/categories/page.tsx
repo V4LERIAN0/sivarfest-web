@@ -23,7 +23,7 @@ export default async function AdminCategoriesPage({
         href="/admin/competitions"
         className="text-sm font-bold text-slate-400 hover:text-white"
       >
-        ← Volver al panel
+        ← Volver a competencias
       </Link>
 
       <div className="mt-8 flex flex-wrap items-start justify-between gap-4">

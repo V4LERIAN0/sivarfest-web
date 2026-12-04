@@ -21,7 +21,7 @@ export default async function AdminAthletesPage({
         href="/admin/competitions"
         className="text-sm font-bold text-slate-400 hover:text-white"
       >
-        ← Volver al panel
+        ← Volver a competencias
       </Link>
       <div className="mt-8 flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -44,7 +44,7 @@ export default async function AdminAthletesPage({
         href={`/admin/competitions/${id}/athletes/access`}
         className="mt-5 inline-block rounded-lg border border-cyan-500/40 px-4 py-3 text-sm font-bold text-cyan-300"
       >
-        Acceso de atletas · Activar y restablecer cuentas →
+        Acceso de atletas — Activar y restablecer cuentas →
       </Link>
       <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-800">
         <table className="w-full min-w-4xl text-left text-sm">

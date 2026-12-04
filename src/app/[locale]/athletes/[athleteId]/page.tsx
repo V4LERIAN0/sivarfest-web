@@ -40,12 +40,11 @@ export default async function AthleteProfilePage({
           <div className="mt-8 flex flex-col gap-7 sm:flex-row sm:items-center">
             <AthletePortrait name={a.fullName} url={a.profilePhotoUrl} large />
             <div className="min-w-0 flex-1">
-              <p className="sivar-kicker">{a.categoryName}</p>
               <h1 className="sivar-display mt-3 break-words text-5xl sm:text-6xl lg:text-7xl">
                 {a.fullName}
               </h1>
               <div className="mt-4 flex flex-wrap gap-3 text-sm text-white/60">
-                {[a.gymName, a.country, a.bibNumber ? `#${a.bibNumber}` : null]
+                {[a.categoryName, a.gymName, a.country, a.bibNumber ? `#${a.bibNumber}` : null]
                   .filter(Boolean)
                   .map((s, i) => (
                     <span key={i} className="border border-white/15 px-3 py-2">

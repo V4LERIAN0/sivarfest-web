@@ -36,10 +36,9 @@
     "serviceUnavailable": "No pudimos conectarnos al servicio de inicio de sesión. Revisa tu conexión e intenta de nuevo en un momento.",
     "signOut": "Cerrar sesión",
     "signingOut": "Cerrando sesión...",
-    "portalAccess": "Acceso Liftmas",
     "description": "Ingresa con tus credenciales de atleta, juez u organización.",
-    "welcomeTitle": "Tu competencia empieza aquí.",
-    "welcomeDescription": "Atletas, jueces y organización: toda la información que necesitas para el día de Liftmas, en un solo lugar."
+    "welcomeTitle": "Accede al portal de Liftmas",
+    "welcomeDescription": "Acá podrás consultar toda la información que necesitas para el día de Liftmas desde un solo lugar."
   },
   "Competitions": {
     "publicHome": {
@@ -122,7 +121,7 @@
       "CANCELLED": "Cancelada"
     },
     "publicSchedule": {
-      "reference": "Salidas de referencia · hora de El Salvador",
+      "reference": "Salidas de referencia — hora de El Salvador",
       "lunch": "El heat 4 de Scaled hombres y el almuerzo figuran a las 12:30 p. m. La organización confirmará ese horario.",
       "eyebrow": "Día de competencia",
       "title": "Horario de heats",
@@ -176,7 +175,7 @@
       "notEligible": "No clasificado",
       "unscored": "Sin puntuar",
       "tiedAbbreviation": "E",
-      "placementPoints": "{rank, number}.º lugar · {points, plural, one {# pto.} other {# ptos.}}",
+      "placementPoints": "{rank, number}.º lugar — {points, plural, one {# pto.} other {# ptos.}}",
       "scoredEvents": "{scored, number}/{total, number} con puntaje",
       "noAthletes": "No hay atletas disponibles en esta división.",
       "noDivisions": "No hay divisiones disponibles en la tabla de posiciones."
@@ -309,7 +308,7 @@
     "showMetrics": "Mostrar mi estatura y peso en el perfil público",
     "publicHint": "Tu nombre y categoría forman parte del roster oficial. Los datos opcionales que completes aquí, salvo estatura y peso, aparecerán en tu perfil público.",
     "photo": "Foto de perfil",
-    "photoHint": "JPG o PNG · Hasta 5 MB y 20 megapíxeles.",
+    "photoHint": "JPG o PNG (hasta 5 MB y 20 megapíxeles).",
     "upload": "Subir foto",
     "removePhoto": "Quitar foto",
     "save": "Guardar perfil",

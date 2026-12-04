@@ -37,8 +37,7 @@ export async function LoginPageContent({
 
         <div className="mx-auto grid min-h-[calc(100svh-15rem)] max-w-7xl gap-10 lg:grid-cols-[minmax(0,1fr)_28rem] lg:items-center">
           <div className="max-w-3xl">
-            <p className="sivar-kicker">{t("portalAccess")}</p>
-            <h1 className="sivar-display sivar-section-title mt-4 text-5xl text-[#f2f0eb] sm:text-6xl lg:text-7xl">
+            <h1 className="sivar-display sivar-section-title text-5xl text-[#f2f0eb] sm:text-6xl lg:text-7xl">
               {t("welcomeTitle")}
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-white/60 sm:text-lg">
@@ -52,9 +51,6 @@ export async function LoginPageContent({
                 <LockKeyhole className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.14em] text-[#29d9ff]">
-                  {t("portalAccess")}
-                </p>
                 <h2 className="sivar-display mt-1 text-3xl text-white">
                   {t("signIn")}
                 </h2>

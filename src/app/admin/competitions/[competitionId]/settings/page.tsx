@@ -28,7 +28,7 @@ export default async function CompetitionSettingsPage({
         href="/admin/competitions"
         className="text-sm font-bold text-slate-400 hover:text-white"
       >
-        ← Volver al panel
+        ← Volver a competencias
       </Link>
 
       <p className="mt-8 text-sm font-bold uppercase tracking-[0.3em] text-cyan-400">

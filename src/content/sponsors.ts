@@ -1,78 +1,15 @@
-export type Sponsor = {
-  name: string;
-  instagramUrl: string;
-  logoSrc: string;
-};
-
-export const sponsors: Sponsor[] = [
-  {
-    name: "Cascada",
-    instagramUrl: "https://www.instagram.com/lacascada_sv/",
-    logoSrc: "/sponsors/cascada.png",
-  },
-  {
-    name: "Vive + fresh",
-    instagramUrl: "https://www.instagram.com/vivefreshsv/",
-    logoSrc: "/sponsors/viva.png",
-  },
-  {
-    name: "Electrolit",
-    instagramUrl: "https://www.instagram.com/electrolitsv/",
-    logoSrc: "/sponsors/electrolit.png",
-  },
-  {
-    name: "Yogurt Yes",
-    instagramUrl: "https://www.instagram.com/yogurtyes/",
-    logoSrc: "/sponsors/yes.png",
-  },
-  {
-    name: "G-SHOCK",
-    instagramUrl: "https://www.instagram.com/gshockamericalatina/",
-    logoSrc: "/sponsors/gshock.jpeg",
-  },
-  {
-    name: "Nutricenter",
-    instagramUrl: "https://www.instagram.com/tunutricenter/",
-    logoSrc: "/sponsors/nutricenter.png",
-  },
-  {
-    name: "Quaker",
-    instagramUrl: "https://www.instagram.com/quaker/",
-    logoSrc: "/sponsors/quaker.png",
-  },
-  {
-    name: "Heinz",
-    instagramUrl: "https://www.instagram.com/heinz/",
-    logoSrc: "/sponsors/heinz.png",
-  },
-  {
-    name: "Taqueria los Sánchez",
-    instagramUrl: "https://www.instagram.com/taquerialossanchez/",
-    logoSrc: "/sponsors/sanchez.png",
-  },
-  {
-    name: "Ananda",
-    instagramUrl: "https://www.instagram.com/anandaelsalvador/",
-    logoSrc: "/sponsors/ananda.png",
-  },
-  {
-    name: "Analiza",
-    instagramUrl: "https://www.instagram.com/analizafisioterapia.sv/",
-    logoSrc: "/sponsors/analiza.png",
-  },
-  {
-    name: "Señorial",
-    instagramUrl: "https://www.instagram.com/senorial.snacks/",
-    logoSrc: "/sponsors/seniorial.png",
-  },
-  {
-    name: "Incaparina",
-    instagramUrl: "https://www.instagram.com/incaparina_oficial/",
-    logoSrc: "/sponsors/incaparina.png",
-  },
-  {
-    name: "Pro",
-    instagramUrl: "https://www.instagram.com/productos_prosnacks/",
-    logoSrc: "/sponsors/pro.png",
-  },
+// Existing SivarFest marks and accounts are shared where the sponsor also supports Liftmas.
+// The trimmed versions remove transparent margins from the existing marks.
+// The other five marks come from the organizers' Liftmas partner artwork.
+export const sponsors: { name: string; image: string; instagram: string | null; dark?: boolean }[] = [
+  { name: "Cascada", image: "cascada.png", instagram: "lacascada_sv" },
+  { name: "PRO", image: "pro-trim.webp", instagram: "productos_prosnacks" },
+  { name: "El Granjero", image: "el-granjero.webp", dark: true, instagram: null },
+  { name: "Nutri Center", image: "nutricenter-trim.webp", instagram: "tunutricenter" },
+  { name: "TOSH", image: "tosh.webp", dark: true, instagram: "toshbienestar" },
+  { name: "Go Green", image: "go-green.webp", dark: true, instagram: "gogreensv" },
+  { name: "Vive+ Fresh", image: "viva.png", dark: true, instagram: "vivefreshsv" },
+  { name: "Crêpe Lovers", image: "crepe-lovers.webp", dark: true, instagram: "crepelovers" },
+  { name: "Taquería Los Sánchez", image: "sanchez-trim.webp", instagram: "taquerialossanchez" },
+  { name: "RUCO Coffee Spot", image: "ruco.webp", dark: true, instagram: null },
 ];

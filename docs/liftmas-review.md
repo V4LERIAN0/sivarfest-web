@@ -1,4 +1,4 @@
-# Liftmas · revisión local y operación
+# Liftmas — revisión local y operación
 
 ## Revisión en Windows
 
@@ -13,7 +13,7 @@ git clone -b feature/liftmas-portal .\sivarfest-web.bundle sivarfest-web
 
 Después omite las dos líneas `git clone` de las ventanas siguientes. Si ya tienes los PR, puedes clonar directamente las ramas remotas.
 
-**Ventana 1 · API y base local.** Desde un directorio nuevo, por ejemplo `D:\dev\liftmas-review`:
+**Ventana 1 — API y base local.** Desde un directorio nuevo, por ejemplo `D:\dev\liftmas-review`:
 
 ```powershell
 git clone --branch feature/liftmas-heat-operations https://github.com/V4LERIAN0/competition-portal-api.git
@@ -23,7 +23,7 @@ $env:LIFTMAS_REVIEW_PASSWORD = Read-Host 'Elige una contraseña local de al meno
 java -jar target/competition-portal-api-0.0.1-SNAPSHOT.jar --spring.profiles.active=review,liftmas-setup '--spring.datasource.url=jdbc:h2:file:./.liftmas-review/competition;MODE=MySQL;DATABASE_TO_LOWER=TRUE'
 ```
 
-**Ventana 2 · portal.** Desde el mismo directorio padre:
+**Ventana 2 — portal.** Desde el mismo directorio padre:
 
 ```powershell
 git clone --branch feature/liftmas-portal https://github.com/V4LERIAN0/sivarfest-web.git
@@ -55,12 +55,12 @@ La prueba crea una base temporal por tamaño de pantalla, inicia la API y Next y
 
 1. **Preparar el plantel.** Carga cada atleta en su división. Usa las hojas para asignar manualmente los grupos iniciales del WOD 1, sus carriles, horas y jueces. El modo aleatorio produce agrupaciones distintas. Las 34 filas de las hojas son una referencia y el portal admite el plantel final.
 2. **Capturar resultados.** En **Administración → WODs → Resultados por heat**, comprueba WOD, división, nombre del heat y atletas. WOD 1 usa kg con barra y admite empates. WOD 2 usa reps totales. Marca el tiempo de la segunda ronda en m:ss con segundos enteros, por ejemplo 3:07. Antes de 52 reps deja el tiempo vacío. Una marca de cero reps o cero kg debe escribirse explícitamente.
-3. **Guardar y revisar.** Pulsa **Guardar todo en privado**. Revisa los avisos de cada fila. Abre **Clasificación privada · WOD y general** para ver la división completa. Los envíos de jueces también son privados. Recarga si otro operador ha modificado una marca desde que abriste la planilla.
+3. **Guardar y revisar.** Pulsa **Guardar todo en privado**. Revisa los avisos de cada fila. Abre **Clasificación privada del WOD y la general** para ver la división completa. Los envíos de jueces también son privados. Recarga si otro operador ha modificado una marca desde que abriste la planilla.
 4. **Publicar.** Pulsa **Publicar este heat**, comprueba el nombre, la división, los atletas y cualquier fila sin resultado, y confirma. La validación y la publicación ocurren juntas. Un resultado rechazado requiere corrección. Las filas vacías no suman cero. La clasificación pública se actualiza por división, con resultados parciales mientras falten heats. Reabre explícitamente una marca publicada para corregirla. La acción queda auditada.
 5. **Generar el WOD 2.** Abre **WOD 2 → Administrar heats → Generación de heats por división**. Revisa las marcas privadas del WOD 1 y el aviso sobre atletas sin marca. Selecciona divisiones, comprueba cupos, hora inicial e intervalo y genera. Una división con resultados completos puede generarse por separado. Los mejores salen en los heats finales. La distribución reparte los grupos de forma equilibrada. Revisa nombres y carriles en la tabla generada y asigna jueces a los nuevos carriles.
 6. **Cerrar los resultados.** Para WOD 2 vuelve a seleccionar el heat en **Resultados por heat**. Un mismo número local puede aparecer en otra división. Los desempates generales usan puntos y puestos ordenados de mejor a peor. Una distribución idéntica comparte puesto y se entrega a la organización para su resolución. La premiación figura a las 14:30.
 
-## Horarios de referencia · hora de El Salvador
+## Horarios de referencia — hora de El Salvador
 
 | División | Salidas WOD 1 | Salidas WOD 2 | Cupos iniciales editables |
 | --- | --- | --- | ---: |
@@ -71,7 +71,7 @@ La prueba crea una base temporal por tamaño de pantalla, inicia la API y Next y
 
 La hoja conserva el heat de las 12:30 y la publicación anuncia el almuerzo a esa misma hora. Confirmar con los organizadores antes de anunciar tiempos definitivos. Ajusta horarios si el plantel requiere más heats. La carrera de 3 km / 5 km sale a las 06:00 y se opera por separado. Falta confirmar cómo resolver un tiempo perdido después de 52 reps. También falta la tarjeta técnica detallada de Clean & Jerk RX. Para sustituir el logo, reemplaza `public/liftmas/logo.jpg`; el encabezado de portada usa un recorte independiente del arte oficial y el favicon está en `src/app/favicon.ico`.
 
-## Incidencia de SivarFest · diagnóstico de solo lectura
+## Incidencia de SivarFest — diagnóstico de solo lectura
 
 El 3 de diciembre, DNS público resolvió los dos dominios a 178.156.219.186. La portada de SivarFest redirigió a /es y devolvió HTTP 500 con el digest comunicado. /es/login respondió 200. Las dos rutas públicas de la API (competencia y WODs) devolvieron 502 de nginx. La raíz de wodnsivar.com respondió 200. No se dispone del journal ni del hash del JAR en ejecución. El origen específico sigue abierto y afecta la preparación del servicio compartido para producción.
 

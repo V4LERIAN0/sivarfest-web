@@ -206,7 +206,7 @@ export function GenerateHeatsForm({
             </option>
             {previousEvents.filter(e=>e.eventCode === "1").map((candidate) => (
               <option key={candidate.id} value={candidate.id}>
-                {candidate.eventCode} · {candidate.name}
+                {candidate.eventCode} — {candidate.name}
               </option>
             ))}
           </select>
@@ -313,8 +313,8 @@ export function AssignAthleteForm({
         <option value="">Seleccionar atleta</option>
         {athletes.map((athlete) => (
           <option key={athlete.id} value={athlete.id}>
-            {athlete.bibNumber ? `#${athlete.bibNumber} · ` : ""}
-            {athlete.fullName} · {athlete.categoryName}
+            {athlete.bibNumber ? `#${athlete.bibNumber} — ` : ""}
+            {athlete.fullName} — {athlete.categoryName}
           </option>
         ))}
       </select>

@@ -1,5 +1,7 @@
 "use client";
 
+import { displayHeatName } from "@/features/heats/heat-display";
+
 import { displayCompetitionScore } from "@/features/leaderboards/score-display";
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -254,7 +256,7 @@ export function HeatScoreSheet({
             {!options.length && <option value="">Sin asignaciones</option>}
             {options.map((h) => (
               <option key={h.id} value={h.id}>
-                {h.name}
+                {displayHeatName(h.name)}
               </option>
             ))}
           </select>
@@ -262,9 +264,9 @@ export function HeatScoreSheet({
       </div>
       {heat && (
         <>
-          <h2 className="text-xl font-bold">{heat.name}</h2>
+          <h2 className="text-xl font-bold">{displayHeatName(heat.name)}</h2>
           <p className="mt-1 text-sm text-slate-300">
-            {members.length} atletas · {blank} sin resultado · {prepared.length}{" "}
+            {members.length} atletas, {blank} sin resultado, {prepared.length}{" "}
             pendientes de publicación
           </p>
           <div className="my-4 grid gap-3">
@@ -282,7 +284,7 @@ export function HeatScoreSheet({
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="font-black">
-                      {a.positionNumber} · {a.athleteName}
+                      {a.positionNumber} — {a.athleteName}
                     </h3>
                     <span className="text-sm text-cyan-200">
                       {drafts[id]
@@ -389,8 +391,8 @@ export function HeatScoreSheet({
               className="my-4 rounded border border-cyan-300 p-4"
             >
               <h3 className="font-black">
-                {event.competitionName} · WOD {event.eventCode} ·{" "}
-                {group?.categoryName} · {heat.name}
+                {event.competitionName} — WOD {event.eventCode} —{" "}
+                {group?.categoryName} — {displayHeatName(heat.name)}
               </h3>
               <p className="my-3">
                 Se validarán y publicarán {prepared.length} resultados:{" "}
@@ -418,7 +420,7 @@ export function HeatScoreSheet({
       )}
       <details className="my-8 border-t border-slate-600 py-4">
         <summary className="cursor-pointer font-bold">
-          Clasificación privada · WOD y general · {group?.categoryName}
+          Clasificación privada del WOD y la general — {group?.categoryName}
         </summary>
         <p className="my-2 text-sm text-slate-300">
           Toda la división. Incluye resultados guardados y envíos de jueces. Más
@@ -427,7 +429,7 @@ export function HeatScoreSheet({
         <ul>
           {group?.rows.map((r) => (
             <li key={r.athleteId} className="border-b border-slate-800 py-2">
-              WOD {r.rank ? "#" + r.rank : "—"} · {r.athleteName} ·{" "}
+              WOD {r.rank ? "#" + r.rank : "—"} — {r.athleteName} —{" "}
               {displayCompetitionScore(r) ?? "Sin resultado"} {r.tiebreakDisplay}
             </li>
           ))}
@@ -436,11 +438,11 @@ export function HeatScoreSheet({
         <ul>
           {general?.rows.map((r) => (
             <li key={r.athleteId} className="border-b border-slate-800 py-2">
-              #{r.rank ?? "—"} · {r.athleteName} · {r.totalPoints ?? "—"} pts ·{" "}
+              #{r.rank ?? "—"} — {r.athleteName} — {r.totalPoints ?? "—"} pts —{" "}
               {r.scoredEvents}/{r.totalEvents} WODs{" "}
               {r.tied &&
                 r.scoredEvents === r.totalEvents &&
-                "· Empate para resolución de organización"}
+                "— Empate para resolución de organización"}
             </li>
           ))}
         </ul>

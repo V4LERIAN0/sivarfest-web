@@ -18,7 +18,6 @@ export default async function ChangePasswordPage({
     <main className="sivar-public min-h-screen bg-[#050505] text-[#f2f0eb]">
       <PublicNavbar />
       <section className="mx-auto max-w-xl px-4 py-12 sm:py-20">
-        <p className="sivar-kicker">{t("eyebrow")}</p>
         <h1 className="sivar-display mt-4 text-5xl">{t("title")}</h1>
         {user.mustChangePassword && (
           <p className="mt-5 text-[#29d9ff]">{t("required")}</p>

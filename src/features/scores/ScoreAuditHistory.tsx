@@ -106,7 +106,7 @@ export function ScoreAuditHistory({
                 )}
 
                 <p className="mt-1 text-[0.65rem] uppercase tracking-wide text-slate-500">
-                  {entry.actorRole} · usuario #{entry.actorUserId}
+                  {entry.actorRole} — usuario #{entry.actorUserId}
                 </p>
               </li>
             ))}
@@ -199,7 +199,7 @@ function snapshotSummary(
       ? formatSeconds(Number(values.tiebreak))
       : values.tiebreak;
 
-  return `${primary} · Desempate: ${tiebreak}`;
+  return `${primary}, desempate: ${tiebreak}`;
 }
 
 function parseSnapshot(rawSnapshot: string) {

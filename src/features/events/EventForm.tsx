@@ -114,7 +114,7 @@ export function EventForm({ event, categories, athletes, action, submitLabel }: 
             return (
               <div key={category.id} className="rounded-xl border border-slate-800 bg-slate-950/65">
                 <label className="flex cursor-pointer items-center justify-between gap-4 px-4 py-4">
-                  <span><span className="block font-black text-white">{category.name}</span><span className="mt-1 block text-xs text-slate-500">{category.genderClassification} · {category.divisionLabel ?? "No division label"}</span></span>
+                  <span><span className="block font-black text-white">{category.name}</span><span className="mt-1 block text-xs text-slate-500">{category.genderClassification} — {category.divisionLabel ?? "No division label"}</span></span>
                   <input type="checkbox" name="configuredCategoryId" value={category.id} checked={configured} onChange={(event) => toggleCategory(category.id, event.target.checked)} className="size-5 accent-cyan-500" />
                 </label>
                 {configured && (

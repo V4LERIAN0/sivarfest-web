@@ -1,3 +1,4 @@
+import { VenueLink } from "./VenueLink";
 import { logo } from "@/lib/liftmas";
 import Image from "next/image";
 
@@ -16,9 +17,10 @@ export function PublicPageFooter() {
           <p className="text-xs font-black uppercase tracking-[0.14em] text-white">
             Liftmas 2026
           </p>
-          <p className="mt-1 text-xs text-white/45">
-            05 · 12 · 26 · WodNSivar
-          </p>
+          <div className="mt-1 flex gap-3 text-xs text-slate-400">
+            <time dateTime="2026-12-05">05/12/2026</time>
+            <VenueLink />
+          </div>
         </div>
       </div>
     </footer>

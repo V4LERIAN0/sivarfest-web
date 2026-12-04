@@ -1,3 +1,4 @@
+import { displayHeatName } from "@/features/heats/heat-display";
 import { competitionDateTime, competitionTimeZone } from "@/lib/competition-time";
 import { AnnouncementList } from "@/features/announcements/AnnouncementList";
 import { CalendarDays, Trophy } from "lucide-react";
@@ -25,7 +26,6 @@ export default async function AthletePage() {
     <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 sm:py-14">
       <header>
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="sivar-kicker">{t("eyebrow")}</p>
           <Link
             href="/athlete/profile"
             className="sivar-primary-button inline-flex min-h-11 items-center justify-center px-4 py-3 text-sm font-black"
@@ -43,7 +43,7 @@ export default async function AthletePage() {
               {data.profile.fullName}
             </h1>
             <p className="mt-3 text-sm text-white/55 [overflow-wrap:anywhere]">
-              {data.profile.categoryName} · @{data.profile.username}
+              {data.profile.categoryName} — @{data.profile.username}
             </p>
           </div>
         </div>
@@ -124,7 +124,7 @@ async function Heat({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-black text-[#29d9ff]">{heat.eventName}</p>
-          <h3 className="sivar-display mt-2 text-3xl">{heat.heatName}</h3>
+          <h3 className="sivar-display mt-2 text-3xl">{displayHeatName(heat.heatName)}</h3>
         </div>
         <span className="border border-[#29d9ff]/30 bg-[#29d9ff]/10 px-3 py-2 font-black text-[#29d9ff]">
           {t("lane", { lane: heat.lane })}

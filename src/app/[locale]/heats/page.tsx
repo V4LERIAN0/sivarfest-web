@@ -1,3 +1,4 @@
+import { displayHeatName } from "@/features/heats/heat-display";
 import { competitionDateTime, competitionTimeZone } from "@/lib/competition-time";
 import { referenceSchedule } from "@/content/heat-schedule";
 import { competitionSlug } from "@/lib/liftmas";
@@ -78,7 +79,6 @@ export default async function PublicHeatsPage() {
       </div>
 
       <PublicPageHeader
-        eyebrow={t("publicSchedule.eyebrow")}
         title={t("publicSchedule.title")}
         description={t("publicSchedule.description")}
         aside={
@@ -120,8 +120,8 @@ export default async function PublicHeatsPage() {
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   {categories.map(category => <article key={category.id} className="rounded border border-slate-700 p-3">
                     <h4 className="font-bold">{category.name}</h4>
-                    <p className="mt-1 text-sm">WOD 1 · {referenceSchedule(category,"1").times.join(" · ")}</p>
-                    <p className="text-sm">WOD 2 · {referenceSchedule(category,"2").times.join(" · ")}</p>
+                    <p className="mt-1 text-sm">WOD 1 — {referenceSchedule(category,"1").times.join(", ")}</p>
+                    <p className="text-sm">WOD 2 — {referenceSchedule(category,"2").times.join(", ")}</p>
                   </article>)}
                 </div>
                 <p className="mt-4 text-sm text-slate-300">{t("publicSchedule.lunch")}</p>
@@ -168,13 +168,8 @@ export default async function PublicHeatsPage() {
                   <section key={event.eventId}>
                     <header className="flex flex-col gap-4 border-b border-white/12 pb-5 sm:flex-row sm:items-end sm:justify-between">
                       <div>
-                        <p className="sivar-kicker">
-                          {t("publicSchedule.event", {
-                            eventCode: event.eventCode,
-                          })}
-                        </p>
                         <h2 className="sivar-display mt-3 text-4xl text-[#f2f0eb] sm:text-5xl">
-                          {event.eventName}
+                          {t("publicSchedule.event", { eventCode: event.eventCode })}: {event.eventName}
                         </h2>
                       </div>
 
@@ -232,7 +227,7 @@ export default async function PublicHeatsPage() {
                                     <div className="flex flex-col gap-4 border-b border-white/10 bg-white/[0.025] p-5 sm:flex-row sm:items-start sm:justify-between">
                                       <div>
                                         <h3 className="sivar-display text-3xl text-white">
-                                          {heat.name}
+                                          {displayHeatName(heat.name)}
                                         </h3>
                                         <p className="mt-2 flex items-center gap-2 text-sm font-bold text-white/60">
                                           <Clock3
@@ -277,7 +272,7 @@ export default async function PublicHeatsPage() {
                                                 <div className="min-w-0">
                                                   <p className="truncate text-sm font-black text-white sm:text-base">
                                                     {assignment.bibNumber
-                                                      ? `#${assignment.bibNumber} · `
+                                                      ? `#${assignment.bibNumber} — `
                                                       : ""}
                                                     {assignment.athleteName}
                                                   </p>

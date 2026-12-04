@@ -178,9 +178,16 @@ async function run(name, viewport) {
     await publicPage.goto(base);
     await expect(publicPage).toHaveURL(base + "/es");
     await expect(publicPage.locator("h1")).toContainText("Training");
-    await publicPage.waitForFunction(() =>
-      [...document.images].every((i) => i.complete && i.naturalWidth > 0),
-    );
+    const partners = publicPage.locator("section").filter({
+      has: publicPage.getByRole("heading", { name: "Aliados de Liftmas" }),
+    });
+    for (const image of await publicPage.locator("img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
+    }
+    await partners.screenshot({ path: join(out, name + "-sponsors.png") });
+    await publicPage.locator("h1").scrollIntoViewIfNeeded();
+    await publicPage.evaluate(() => window.scrollTo(0, 0));
     assert(
       await publicPage.evaluate(
         async () =>
@@ -243,7 +250,7 @@ async function run(name, viewport) {
       "Empty roster, two workouts, four loads, division-specific public rules",
     );
     const ac = "/admin/competitions/" + id;
-    await login(page, "admin@liftmas.test", password, "/events");
+    await login(page, "admin@liftmas.test", password, "/admin");
     const session = (await admin.cookies()).find(
       (c) => c.name === "liftmas_session",
     );
@@ -255,8 +262,15 @@ async function run(name, viewport) {
     );
     await page.reload();
     await expect(
-      page.getByRole("heading", { name: "Pruebas y resultados" }),
+      page.getByRole("heading", { name: "Panel de administración" }),
     ).toBeVisible();
+    const sidebar = page.getByRole("navigation", { name: "Administración" });
+    await sidebar.getByRole("link", { name: "Competencias", exact: true }).click();
+    await expect(page).toHaveURL(base + "/admin/competitions");
+    await sidebar.getByRole("link", { name: "WODs", exact: true }).click();
+    await expect(page).toHaveURL(base + ac + "/events");
+    await expect(page.getByRole("link", { name: "Resultados por heat" })).toHaveCount(2);
+    await snap(page, "admin-wods");
     await page.goto(base + ac + "/athletes/new");
     await page.locator('[name="fullName"]').fill("Prueba A0");
     await page
@@ -398,12 +412,12 @@ async function run(name, viewport) {
     await expect(page.getByRole("status")).toContainText(
       "2 resultado(s) guardado",
     );
-    await page.getByText(/Clasificación privada ·/).click();
+    await page.getByText(/Clasificación privada del WOD/).click();
     await expect(
-      page.getByText("WOD #1 · " + athlete.fullName, { exact: false }),
+      page.getByText("WOD #1 — " + athlete.fullName, { exact: false }),
     ).toBeVisible();
     await page
-      .getByText("WOD #1 · " + athlete.fullName, { exact: false })
+      .getByText("WOD #1 — " + athlete.fullName, { exact: false })
       .scrollIntoViewIfNeeded();
     await snap(page, "private-scores");
     assert(
@@ -476,10 +490,10 @@ async function run(name, viewport) {
       13,
     );
     await expect(
-      page.getByRole("heading", { name: women[0].name, exact: true }),
+      page.getByRole("heading", { name: women[0].name.replace(/\s*\u00b7\s*/g, " — "), exact: true }),
     ).toBeVisible();
     await page
-      .getByRole("heading", { name: women[0].name, exact: true })
+      .getByRole("heading", { name: women[0].name.replace(/\s*\u00b7\s*/g, " — "), exact: true })
       .scrollIntoViewIfNeeded();
     await snap(page, "generated-heats");
     check(

@@ -1,5 +1,7 @@
+import { SponsorGrid } from "@/components/public/SponsorGrid";
+import { VenueLink } from "@/components/public/VenueLink";
 import Image from "next/image";
-import { ArrowUpRight, CalendarDays, MapPin, Snowflake } from "lucide-react";
+import { ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
 import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PublicNavbar } from "@/components/layout/PublicNavbar";
@@ -25,13 +27,8 @@ export default async function Home() {
       <section className="relative overflow-hidden border-b border-cyan-300/25 bg-[#050d18]">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 md:grid-cols-[1fr_1fr] md:px-10 md:py-20">
           <div>
-            <p className="sivar-kicker flex items-center gap-2">
-              <Snowflake size={18} /> {competition.name} 2026
-            </p>
-            <h1 className="sivar-display mt-5 text-[clamp(3.5rem,8vw,7.5rem)] leading-[0.93]">
-              Cross
-              <br />
-              <span className="text-cyan-300">Training</span>
+            <h1 className="sivar-display text-[clamp(3.5rem,8vw,7.5rem)] leading-[0.93] text-white">
+              Cross <br />Training
             </h1>
             <p className="mt-6 flex items-center gap-2 font-bold">
               <CalendarDays size={17} />
@@ -39,8 +36,8 @@ export default async function Home() {
             </p>
             <p className="mt-2 flex items-center gap-2 text-slate-300">
               <MapPin size={17} />
-              {competition.locationName} · {competition.startTime?.slice(0, 5)}{" "}
-              a. m.
+              <VenueLink name={competition.locationName} />
+              {competition.startTime && <time dateTime={competition.startTime}>{competition.startTime.slice(0, 5)}</time>}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
@@ -63,7 +60,7 @@ export default async function Home() {
               width={629}
               height={350}
               priority
-              alt="Liftmas · WodNSivar"
+              alt="Liftmas 2026"
               className="w-full"
             />
             <Image
@@ -79,18 +76,18 @@ export default async function Home() {
       <div className="mx-auto max-w-7xl space-y-12 px-5 py-12 md:px-10">
         <section>
           <h2 className="sivar-display text-3xl">
-            {es ? "Las pruebas" : "The workouts"}
+            {es ? "WODs del evento" : "Event WODs"}
           </h2>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {["Clean / Clean & Jerk", "AMRAP · 26 reps"].map((name, i) => (
+            {["Clean / Clean & Jerk", es ? "AMRAP de 26 reps por ronda" : "26-rep AMRAP"].map((name, i) => (
               <Link
                 key={name}
                 href="/events"
                 className="flex items-center justify-between border border-slate-700 bg-slate-900/50 p-5 hover:border-cyan-300"
               >
                 <div>
-                  <p className="sivar-kicker">WOD {i + 1} · 8 min</p>
-                  <h3 className="mt-2 text-2xl font-black">{name}</h3>
+                  <h3 className="text-2xl font-black">{name}</h3>
+                  <p className="mt-1 text-sm text-slate-300">WOD {i + 1} (8 min)</p>
                 </div>
                 <ArrowUpRight />
               </Link>
@@ -108,7 +105,7 @@ export default async function Home() {
               ["14:30", es ? "Premiación" : "Awards"],
             ].map(([time, label]) => (
               <li className="bg-[#0b1726] p-5" key={time}>
-                <time className="font-mono text-xl text-cyan-300">{time}</time>
+                <time dateTime={time} className="text-xl font-bold tabular-nums">{time}</time>
                 <p className="mt-1 font-bold">{label}</p>
               </li>
             ))}
@@ -121,10 +118,7 @@ export default async function Home() {
           <h2 className="sivar-display text-3xl">
             {es ? "Aliados de Liftmas" : "Liftmas partners"}
           </h2>
-          <p className="mt-4 max-w-3xl leading-8 text-slate-300">
-            Cascada · PRO · El Granjero · Nutri Center · TOSH · Go Green · Vive+
-            Fresh · Crêpe Lovers · Los Sánchez · RUCO
-          </p>
+          <SponsorGrid />
         </section>
       </div>
       <PublicPageFooter />

@@ -36,10 +36,9 @@
     "serviceUnavailable": "We could not connect to the sign-in service. Check your connection and try again in a moment.",
     "signOut": "Sign out",
     "signingOut": "Signing out...",
-    "portalAccess": "Liftmas access",
     "description": "Sign in with your athlete, judge or organizer credentials.",
-    "welcomeTitle": "Your competition starts here.",
-    "welcomeDescription": "Athletes, judges, and organizers: everything you need for Liftmas competition day, all in one place."
+    "welcomeTitle": "Sign in to the Liftmas portal",
+    "welcomeDescription": "Find everything you need for Liftmas competition day in one place."
   },
   "Competitions": {
     "publicHome": {
@@ -122,7 +121,7 @@
       "CANCELLED": "Cancelled"
     },
     "publicSchedule": {
-      "reference": "Reference starts · El Salvador time",
+      "reference": "Reference starts — El Salvador time",
       "lunch": "Scaled men’s heat 4 and lunch are both listed at 12:30 p.m. The organizers will confirm the schedule.",
       "eyebrow": "Competition day",
       "title": "Heat schedule",
@@ -176,7 +175,7 @@
       "notEligible": "Not qualified",
       "unscored": "Unscored",
       "tiedAbbreviation": "T",
-      "placementPoints": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place · {points, plural, one {# pt} other {# pts}}",
+      "placementPoints": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place — {points, plural, one {# pt} other {# pts}}",
       "scoredEvents": "{scored, number}/{total, number} scored",
       "noAthletes": "No athletes are available in this division.",
       "noDivisions": "No leaderboard divisions are available."
@@ -309,7 +308,7 @@
     "showMetrics": "Show my height and weight on my public profile",
     "publicHint": "Your name and category are part of the official roster. Optional details entered here, except height and weight, will appear on your public profile.",
     "photo": "Profile photo",
-    "photoHint": "JPG or PNG · Up to 5 MB and 20 megapixels.",
+    "photoHint": "JPG or PNG (up to 5 MB and 20 megapixels).",
     "upload": "Upload photo",
     "removePhoto": "Remove photo",
     "save": "Save profile",

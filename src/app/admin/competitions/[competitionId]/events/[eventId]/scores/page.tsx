@@ -33,10 +33,8 @@ export default async function Scores({
       >
         ← Volver a los WODs
       </Link>
-      <p className="sivar-kicker mt-7">
-        {event.competitionName} · WOD {event.eventCode}
-      </p>
-      <h1 className="sivar-display my-3 text-4xl">{event.name}</h1>
+      <h1 className="mt-8 text-4xl font-black">{event.name}</h1>
+      <p className="my-3 text-slate-400">{event.competitionName}, WOD {event.eventCode}</p>
       <HeatScoreSheet
         event={event}
         heats={heats.filter((h) => h.status !== "CANCELLED")}

@@ -12,7 +12,6 @@ export default async function ProfileEditorPage() {
     <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="sivar-kicker">{t("profile")}</p>
           <h1 className="sivar-display mt-3 text-4xl sm:text-5xl">
             {data.profile.fullName}
           </h1>

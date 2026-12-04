@@ -76,7 +76,7 @@ export function AnnouncementManager({
           Destinatarios
           <select name="audience" className={field}>
             <option value="PUBLIC">
-              Público · atletas, jueces y espectadores
+              Público — atletas, jueces y espectadores
             </option>
             <option value="ATHLETES">Solo atletas con sesión iniciada</option>
             <option value="JUDGES">Solo jueces con sesión iniciada</option>
@@ -103,7 +103,7 @@ export function AnnouncementManager({
         {notices.map((n) => (
           <article key={n.id} className="rounded border border-slate-700 p-5">
             <p className="text-xs text-cyan-300">
-              {n.audience} · {n.published ? "Publicado" : "Oculto"}
+              {n.audience} — {n.published ? "Publicado" : "Oculto"}
             </p>
             <h2 className="mt-2 text-lg font-black">{n.title}</h2>
             <p className="mt-2 whitespace-pre-line text-sm text-slate-300">

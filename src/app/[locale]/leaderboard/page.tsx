@@ -1,7 +1,7 @@
 import { displayCompetitionScore } from "@/features/leaderboards/score-display";
 import { LiveStandings } from "@/features/leaderboards/LiveStandings";
 import { CollapsibleSection } from "@/components/public/CollapsibleSection";
-import { Activity, ArrowRight, Trophy, Users } from "lucide-react";
+import { ArrowRight, Trophy, Users } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 
 import { PublicNavbar } from "@/components/layout/PublicNavbar";
@@ -66,7 +66,7 @@ function rankClassName(rank: number | null) {
 function athleteDetails(row: OverallLeaderboardRow) {
   return [row.bibNumber ? `#${row.bibNumber}` : null, row.country, row.gymName]
     .filter(Boolean)
-    .join(" · ");
+    .join(", ");
 }
 
 export default async function OverallLeaderboardPage() {
@@ -115,10 +115,6 @@ export default async function OverallLeaderboardPage() {
         <div className="relative mx-auto max-w-7xl">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="sivar-kicker flex items-center gap-2">
-                <Activity className="h-4 w-4" aria-hidden="true" />
-                {t("overall.eyebrow")}
-              </p>
               <h1 className="sivar-display sivar-section-title mt-4 max-w-4xl text-5xl text-[#f2f0eb] sm:text-6xl lg:text-7xl">
                 {t("overall.title", {
                   competitionName: leaderboard.competitionName,
@@ -174,7 +170,6 @@ export default async function OverallLeaderboardPage() {
             <div className="mx-auto max-w-7xl">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="sivar-kicker">{t("overall.eventsEyebrow")}</p>
                   <h2 className="sivar-display mt-3 text-3xl text-[#f2f0eb] sm:text-4xl">
                     {t("overall.eventsTitle")}
                   </h2>
@@ -220,7 +215,6 @@ export default async function OverallLeaderboardPage() {
           <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
             <div className="mx-auto max-w-7xl">
               <div className="border-b border-white/12 pb-5">
-                <p className="sivar-kicker">{t("overall.standingsEyebrow")}</p>
                 <h2 className="sivar-display mt-3 text-4xl text-[#f2f0eb] sm:text-5xl">
                   {t("overall.standingsTitle")}
                 </h2>
@@ -243,7 +237,7 @@ export default async function OverallLeaderboardPage() {
                             category.divisionLabel,
                           ]
                             .filter(Boolean)
-                            .join(" · ")}
+                            .join(", ")}
                         </p>
                       </div>
                     }

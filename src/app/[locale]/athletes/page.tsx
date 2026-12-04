@@ -23,7 +23,6 @@ export default async function AthletesPage() {
       <PublicNavbar />
 
       <PublicPageHeader
-        eyebrow={t("publicList.eyebrow")}
         title={t("publicList.title")}
         description={t("publicList.description")}
         aside={

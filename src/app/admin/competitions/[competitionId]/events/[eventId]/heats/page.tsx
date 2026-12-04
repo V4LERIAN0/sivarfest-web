@@ -1,3 +1,4 @@
+import { displayHeatName } from "@/features/heats/heat-display";
 import { getTranslations } from "next-intl/server";
 import { competitionDateTime, competitionTimeZone } from "@/lib/competition-time";
 import { getAdminEventLeaderboardPreview } from "@/features/leaderboards/leaderboards.api";
@@ -77,11 +78,11 @@ export default async function AdminHeatsPage({
       </Link>
       <div className="mt-8">
         <p className="text-sm font-bold uppercase tracking-[0.3em] text-cyan-400">
-          {competition.name} · Event {event.eventCode}
+          {competition.name} — Event {event.eventCode}
         </p>
         <h1 className="mt-3 text-4xl font-black">Administrar heats</h1>
         <p className="mt-2 text-slate-400">
-          {event.name} · Horarios, atletas y carriles.
+          {event.name} — Horarios, atletas y carriles.
         </p>
       </div>
 
@@ -111,7 +112,7 @@ export default async function AdminHeatsPage({
         <div>
           <h2 className="text-2xl font-black">Heats activos</h2>
           <p className="mt-1 text-sm text-slate-400">
-            {activeHeats.length} activos · {historicalHeats.length} cancelados
+            {activeHeats.length} activos — {historicalHeats.length} cancelados
           </p>
         </div>
         <Link
@@ -138,7 +139,7 @@ export default async function AdminHeatsPage({
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-xl font-black">{heat.name}</h3>
+                    <h3 className="text-xl font-black">{displayHeatName(heat.name)}</h3>
                     <Tag>{heatStatus(heat.status)}</Tag>
                     <Tag>
                       {heat.assignedCount}/{heat.capacity} athletes
@@ -194,7 +195,7 @@ export default async function AdminHeatsPage({
                       >
                         <td className="py-3 font-bold">
                           {assignment.bibNumber
-                            ? `#${assignment.bibNumber} · `
+                            ? `#${assignment.bibNumber} — `
                             : ""}
                           {assignment.athleteName}
                         </td>
@@ -313,8 +314,8 @@ export default async function AdminHeatsPage({
           <div className="mt-4 space-y-2 text-sm text-slate-400">
             {historicalHeats.map((heat) => (
               <p key={heat.id}>
-                Heat {heat.heatNumber}: {heat.name} · {heat.assignedCount}{" "}
-                stored assignments · hidden publicly
+                Heat {heat.heatNumber}: {displayHeatName(heat.name)} — {heat.assignedCount}{" "}
+                stored assignments — hidden publicly
               </p>
             ))}
           </div>

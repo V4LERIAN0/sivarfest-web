@@ -1,4 +1,6 @@
 "use client";
+
+import { displayHeatName } from "@/features/heats/heat-display";
 import { competitionDateTime, competitionTimeZone } from "@/lib/competition-time";
 import { useEffect, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -51,7 +53,7 @@ export function JudgeWorkspace({
     ...new Map(
       assignments
         .filter((a) => !eventId || String(a.eventId) === eventId)
-        .map((a) => [a.heatId, `${a.eventName} · ${a.heatName}`]),
+        .map((a) => [a.heatId, `${a.eventName} — ${displayHeatName(a.heatName)}`]),
     ).entries(),
   ];
   const needsScore = (score: ScoreResponse | null) =>
@@ -72,7 +74,6 @@ export function JudgeWorkspace({
     <div>
       <header className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="sivar-kicker">{t("eyebrow")}</p>
           <h1 className="sivar-display mt-3 text-5xl sm:text-6xl">
             {t("title")}
           </h1>
@@ -179,7 +180,7 @@ export function JudgeWorkspace({
                 <p className="text-xs font-black uppercase tracking-wider text-[#29d9ff]">
                   {a.eventName}
                 </p>
-                <h2 className="sivar-display mt-2 text-3xl">{a.heatName}</h2>
+                <h2 className="sivar-display mt-2 text-3xl">{displayHeatName(a.heatName)}</h2>
                 <p className="mt-2 text-xs text-white/50">
                   {a.scheduledTime
                     ? new Intl.DateTimeFormat(locale, {
@@ -199,7 +200,7 @@ export function JudgeWorkspace({
               <p className="break-words text-xl font-black">{a.athleteName}</p>
               <p className="mt-2 text-sm text-white/55">
                 {a.categoryName}
-                {a.bibNumber ? ` · #${a.bibNumber}` : ""}
+                {a.bibNumber ? ` — #${a.bibNumber}` : ""}
               </p>
               <div className="mt-4 flex flex-wrap gap-3 text-xs text-white/55">
                 {a.totalReps != null && (

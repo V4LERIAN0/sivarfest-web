@@ -7,7 +7,7 @@ async function submit(page: Page, username: string, password = "test-password-12
 }
 
 for (const [username, destination] of [
-  ["judge", "/es/judge"], ["athlete", "/es/athlete"], ["admin", "/admin/competitions/1/events"],
+  ["judge", "/es/judge"], ["athlete", "/es/athlete"], ["admin", "/admin"],
 ] as const) {
   test(`${username}: login from another host reaches the protected portal`, async ({ page, context }) => {
     await page.goto("/liftmas/es/login");

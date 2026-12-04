@@ -1,5 +1,7 @@
 "use client";
 
+import { displayHeatName } from "@/features/heats/heat-display";
+
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { updateHeatAction } from "./heat.actions";
@@ -23,10 +25,13 @@ export function HeatEditForm({
     { error: null }
   );
   return (
-    <form action={action} className="space-y-6">
+    <form action={(formData) => {
+      if (formData.get("name") === displayHeatName(heat.name)) formData.set("name", heat.name);
+      action(formData);
+    }} className="space-y-6">
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="Nombre">
-          <input name="name" defaultValue={heat.name} required className={field} />
+          <input name="name" defaultValue={displayHeatName(heat.name)} required className={field} />
         </Field>
         <Field label="Número de heat">
           <input

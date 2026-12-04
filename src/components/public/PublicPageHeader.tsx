@@ -1,12 +1,10 @@
 type PublicPageHeaderProps = {
-  eyebrow: string;
   title: string;
   description?: string;
   aside?: React.ReactNode;
 };
 
 export function PublicPageHeader({
-  eyebrow,
   title,
   description,
   aside,
@@ -21,8 +19,7 @@ export function PublicPageHeader({
 
       <div className="relative mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
-          <p className="sivar-kicker">{eyebrow}</p>
-          <h1 className="sivar-display sivar-section-title mt-4 max-w-5xl text-5xl text-[#f2f0eb] sm:text-6xl lg:text-7xl">
+          <h1 className="sivar-display sivar-section-title max-w-5xl text-5xl text-[#f2f0eb] sm:text-6xl lg:text-7xl">
             {title}
           </h1>
           {description && (

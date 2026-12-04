@@ -43,7 +43,6 @@ export default async function EventsPage() {
       </div>
 
       <PublicPageHeader
-        eyebrow={t("publicList.eyebrow")}
         title={t("publicList.title")}
         description={t("publicList.description")}
         aside={
@@ -97,13 +96,10 @@ export default async function EventsPage() {
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <div>
-                          <p className="sivar-kicker">
+                          <h2 className="sivar-display mt-2 text-3xl leading-[1.1] text-[#f2f0eb] sm:text-4xl">
                             {t("publicList.event", {
                               eventCode: event.eventCode,
-                            })}
-                          </p>
-                          <h2 className="sivar-display mt-2 text-3xl leading-[1.1] text-[#f2f0eb] sm:text-4xl">
-                            {event.name}
+                            })}: {event.name}
                           </h2>
                           <p className="mt-2 text-sm font-bold text-white/55">
                             {t(scoreTypeMessageKeys[event.scoreType])}

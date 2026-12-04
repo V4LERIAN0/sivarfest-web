@@ -178,14 +178,6 @@ body {
   transform: rotate(180deg);
 }
 
-.sivar-kicker {
-  color: #29d9ff;
-  font-size: 0.75rem;
-  font-weight: 900;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
 .sivar-grid {
   background-image:
     linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px),

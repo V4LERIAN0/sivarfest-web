@@ -36,7 +36,7 @@ export async function AthleteResults({
                 {displayCompetitionScore(r) ?? "—"}
               </p>
               <p className="mt-2 text-sm text-white/50">
-                #{r.rank ?? "—"} · {t("points")}: {r.placementPoints ?? "—"}
+                #{r.rank ?? "—"}, {t("points")}: {r.placementPoints ?? "—"}
               </p>
               {r.tiebreakDisplay && (
                 <p className="mt-1 text-xs text-white/45">
