@@ -1,13 +1,15 @@
 import { SponsorGrid } from "@/components/public/SponsorGrid";
 import { VenueLink } from "@/components/public/VenueLink";
 import Image from "next/image";
-import { ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarDays, Clock3, MapPin } from "lucide-react";
 import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PublicNavbar } from "@/components/layout/PublicNavbar";
 import { PublicPageFooter } from "@/components/public/PublicPageFooter";
 import { getPublicCompetition } from "@/features/competitions/competitions.api";
 import { basePath } from "@/lib/liftmas";
+
+import styles from "./landing.module.css";
 
 export const dynamic = "force-dynamic";
 
@@ -17,59 +19,50 @@ export default async function Home() {
     getLocale(),
   ]);
   const es = locale === "es";
+  const eventDate = competition.eventDate ?? "2026-12-05";
+  const year = eventDate.slice(0, 4);
   const date = new Intl.DateTimeFormat(es ? "es-SV" : "en", {
-    dateStyle: "full",
+    weekday: "long", day: "numeric", month: "long",
     timeZone: "UTC",
-  }).format(new Date(competition.eventDate + "T12:00:00Z"));
+  }).format(new Date(eventDate + "T12:00:00Z"));
   return (
     <main className="sivar-public min-h-screen">
       <PublicNavbar />
-      <section className="relative overflow-hidden border-b border-cyan-300/25 bg-[#050d18]">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 md:grid-cols-[1fr_1fr] md:px-10 md:py-20">
-          <div>
-            <h1 className="sivar-display text-[clamp(3.5rem,8vw,7.5rem)] leading-[0.93] text-white">
-              Cross <br />Training
-            </h1>
-            <p className="mt-6 flex items-center gap-2 font-bold">
-              <CalendarDays size={17} />
-              {date}
-            </p>
-            <p className="mt-2 flex items-center gap-2 text-slate-300">
-              <MapPin size={17} />
+      <section className={styles.hero} aria-labelledby="meet-name">
+        <div className={styles.art} aria-hidden="true">
+          <Image src={basePath + "/liftmas/barbell-hero.webp"} alt="" fill sizes="100vw" preload />
+        </div>
+        <div className={`${styles.content} mx-auto max-w-7xl px-5 md:px-10`}>
+          <h1 id="meet-name" className={`${styles.title} sivar-display text-white`}>
+            Liftmas <span className={styles.year}>{year}</span>
+          </h1>
+          <p className="mt-3 text-lg font-bold tracking-tight text-white sm:text-2xl">
+            {es ? "Competencia de Cross Training" : "Cross Training Competition"}
+          </p>
+          <div className="mt-6 flex max-w-fit flex-wrap gap-x-5 gap-y-2 border-t border-white/25 pt-4 text-sm font-bold text-slate-100 md:text-base">
+            <time dateTime={eventDate} className="inline-flex items-center gap-2">
+              <CalendarDays size={16} aria-hidden="true" className="text-cyan-300" />
+              <span className="first-letter:uppercase">{date}</span>
+            </time>
+            {competition.startTime && (
+              <time dateTime={competition.startTime} className="inline-flex items-center gap-2">
+                <Clock3 size={16} aria-hidden="true" className="text-cyan-300" />
+                {competition.startTime.slice(0, 5)}
+              </time>
+            )}
+            <span className="inline-flex items-center gap-2">
+              <MapPin size={16} aria-hidden="true" className="text-cyan-300" />
               <VenueLink name={competition.locationName} />
-              {competition.startTime && <time dateTime={competition.startTime}>{competition.startTime.slice(0, 5)}</time>}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                href="/heats"
-                className="sivar-primary-button px-5 py-3 font-black"
-              >
-                {es ? "Consultar heats" : "Heat schedule"}
-              </Link>
-              <Link
-                href="/leaderboard"
-                className="border border-white/30 px-5 py-3 font-bold"
-              >
-                {es ? "Ver resultados" : "View results"}
-              </Link>
-            </div>
+            </span>
           </div>
-          <div className="overflow-hidden rounded-sm border border-cyan-200/20 bg-black">
-            <Image
-              src={basePath + "/liftmas/event-art.webp"}
-              width={629}
-              height={350}
-              priority
-              alt="Liftmas 2026"
-              className="w-full"
-            />
-            <Image
-              src={basePath + "/liftmas/floor.webp"}
-              width={628}
-              height={155}
-              alt=""
-              className="w-full"
-            />
+          <div className="mt-6 flex flex-wrap gap-3 sm:gap-4">
+            <Link href="/heats" className="sivar-primary-button inline-flex min-h-11 items-center gap-2 px-4 py-2.5 text-sm font-black sm:px-5 sm:text-base">
+              {es ? "Consultar heats" : "Heat schedule"}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link href="/leaderboard" className="inline-flex min-h-11 items-center border border-white/45 bg-black/40 px-4 py-2.5 text-sm font-bold text-white hover:border-white sm:px-5 sm:text-base">
+              {es ? "Ver resultados" : "View results"}
+            </Link>
           </div>
         </div>
       </section>
@@ -86,7 +79,7 @@ export default async function Home() {
                 className="flex items-center justify-between border border-slate-700 bg-slate-900/50 p-5 hover:border-cyan-300"
               >
                 <div>
-                  <h3 className="text-2xl font-black">{name}</h3>
+                  <h3 className={`text-2xl font-black ${styles.cardTitle}`}>{name}</h3>
                   <p className="mt-1 text-sm text-slate-300">WOD {i + 1} (8 min)</p>
                 </div>
                 <ArrowUpRight />
@@ -98,18 +91,20 @@ export default async function Home() {
           <h2 className="sivar-display text-3xl">
             {es ? "Programa" : "Program"}
           </h2>
-          <ul className="mt-4 grid gap-px overflow-hidden border border-slate-700 bg-slate-700 sm:grid-cols-3">
+          <ol className="mt-4 grid gap-4 md:grid-cols-3">
             {[
               ["06:00", es ? "Carrera 3 km / 5 km" : "3 km / 5 km run"],
               ["08:00", "Cross Training"],
               ["14:30", es ? "Premiación" : "Awards"],
             ].map(([time, label]) => (
-              <li className="bg-[#0b1726] p-5" key={time}>
-                <time dateTime={time} className="text-xl font-bold tabular-nums">{time}</time>
-                <p className="mt-1 font-bold">{label}</p>
+              <li key={time} className="border border-slate-700 bg-slate-900/50 p-5">
+                <h3 className={`text-2xl font-black ${styles.cardTitle}`}>{label}</h3>
+                <p className="mt-1 text-sm text-slate-300">
+                  <time dateTime={time}>{time}</time>
+                </p>
               </li>
             ))}
-          </ul>
+          </ol>
           <p className="mt-2 text-sm text-slate-400">
             {es ? "Hora de El Salvador" : "El Salvador local time"}
           </p>

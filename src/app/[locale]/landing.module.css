@@ -1,0 +1,76 @@
+@font-face {
+  font-family: "Liftmas Card Black";
+  src: local("Arial Black"), local("Arial-Black"), url("../fonts/archivo-black-latin.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.cardTitle {
+  font-family: "Liftmas Card Black", Arial, sans-serif;
+  /* Archivo Black offers the reference's looped ampersand as a stylistic alternate. */
+  font-feature-settings: "salt" 1;
+}
+
+.hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #233543;
+  background: #05090e;
+}
+
+.art {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+
+.art img {
+  object-fit: cover;
+  object-position: 75% 42%;
+}
+
+.art::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(0deg, #05090e 4%, rgb(5 9 14 / 94%) 24%, rgb(5 9 14 / 65%) 50%, transparent 84%);
+}
+
+.content {
+  padding-block: clamp(8.25rem, 34vw, 13.5rem) 2.25rem;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.11em;
+  font-size: clamp(4.4rem, 18vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+
+.year {
+  font-size: 0.53em;
+  letter-spacing: -0.02em;
+  color: #c3e9fb;
+}
+
+@media (min-width: 48rem) {
+  .art img {
+    object-position: center 48%;
+  }
+
+  .art::after {
+    background: linear-gradient(90deg, rgb(5 9 14 / 94%), rgb(5 9 14 / 70%) 31%, transparent 64%);
+  }
+
+  .content {
+    padding-block: clamp(4rem, 7vw, 7.5rem);
+  }
+
+  .title {
+    font-size: clamp(6.25rem, 8.5vw, 9.25rem);
+  }
+}
