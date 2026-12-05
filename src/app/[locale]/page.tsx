@@ -13,8 +13,6 @@ import styles from "./landing.module.css";
 
 export const dynamic = "force-dynamic";
 
-const activityTitle = "text-xl font-black tracking-tight sm:text-2xl";
-
 export default async function Home() {
   const [competition, locale] = await Promise.all([
     getPublicCompetition(),
@@ -81,7 +79,7 @@ export default async function Home() {
                 className="flex items-center justify-between border border-slate-700 bg-slate-900/50 p-5 hover:border-cyan-300"
               >
                 <div>
-                  <h3 className={activityTitle}>{name}</h3>
+                  <h3 className="text-2xl font-black">{name}</h3>
                   <p className="mt-1 text-sm text-slate-300">WOD {i + 1} (8 min)</p>
                 </div>
                 <ArrowUpRight />
@@ -93,15 +91,17 @@ export default async function Home() {
           <h2 className="sivar-display text-3xl">
             {es ? "Programa" : "Program"}
           </h2>
-          <ol className="mt-4 grid gap-3 sm:grid-cols-3 md:gap-4">
+          <ol className="mt-4 grid gap-4 md:grid-cols-3">
             {[
               ["06:00", es ? "Carrera 3 km / 5 km" : "3 km / 5 km run"],
               ["08:00", "Cross Training"],
               ["14:30", es ? "Premiación" : "Awards"],
             ].map(([time, label]) => (
-              <li className="flex items-center gap-4 border border-slate-700 bg-slate-900/50 px-5 py-4 sm:flex-col sm:items-start sm:gap-2 sm:p-5" key={time}>
-                <time dateTime={time} className="text-base font-bold tabular-nums text-cyan-300">{time}</time>
-                <span className={activityTitle}>{label}</span>
+              <li key={time} className="border border-slate-700 bg-slate-900/50 p-5">
+                <h3 className="text-2xl font-black">{label}</h3>
+                <p className="mt-1 text-sm text-slate-300">
+                  <time dateTime={time}>{time}</time>
+                </p>
               </li>
             ))}
           </ol>
