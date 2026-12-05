@@ -1,3 +1,17 @@
+@font-face {
+  font-family: "Liftmas Card Black";
+  src: local("Arial Black"), local("Arial-Black"), url("../fonts/archivo-black-latin.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.cardTitle {
+  font-family: "Liftmas Card Black", Arial, sans-serif;
+  /* Archivo Black offers the reference's looped ampersand as a stylistic alternate. */
+  font-feature-settings: "salt" 1;
+}
+
 .hero {
   isolation: isolate;
   position: relative;

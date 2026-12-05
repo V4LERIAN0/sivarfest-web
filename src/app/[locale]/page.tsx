@@ -79,7 +79,7 @@ export default async function Home() {
                 className="flex items-center justify-between border border-slate-700 bg-slate-900/50 p-5 hover:border-cyan-300"
               >
                 <div>
-                  <h3 className="text-2xl font-black">{name}</h3>
+                  <h3 className={`text-2xl font-black ${styles.cardTitle}`}>{name}</h3>
                   <p className="mt-1 text-sm text-slate-300">WOD {i + 1} (8 min)</p>
                 </div>
                 <ArrowUpRight />
@@ -98,7 +98,7 @@ export default async function Home() {
               ["14:30", es ? "Premiación" : "Awards"],
             ].map(([time, label]) => (
               <li key={time} className="border border-slate-700 bg-slate-900/50 p-5">
-                <h3 className="text-2xl font-black">{label}</h3>
+                <h3 className={`text-2xl font-black ${styles.cardTitle}`}>{label}</h3>
                 <p className="mt-1 text-sm text-slate-300">
                   <time dateTime={time}>{time}</time>
                 </p>
